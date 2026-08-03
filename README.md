@@ -1,36 +1,207 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🪵 Mebel Kriya
 
-## Getting Started
+> Modern Company Profile Website for a Premium Furniture & Interior Brand.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-15-black?logo=nextdotjs)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38BDF8?logo=tailwindcss)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-Animation-0055FF)
+![Responsive](https://img.shields.io/badge/Responsive-Yes-success)
+
+---
+
+## 📖 Overview
+
+**Mebel Kriya** is a modern and elegant company profile website designed for a premium furniture business.
+
+The website showcases handcrafted furniture collections, company information, interior inspiration, and consultation services with a luxurious visual experience.
+
+The primary goal of this project is to deliver a clean, responsive, and high-performance website while maintaining a premium brand identity.
+
+---
+
+## ✨ Features
+
+### 🏠 Landing Page
+- Elegant Hero Section
+- Company Statistics
+- Featured Products
+- Interior Inspiration
+- Company Advantages
+- Creative Process
+- Call To Action
+- Modern Footer
+
+### 🪑 Product Catalog
+- Product Grid
+- Product Categories
+- Search Product
+- Product Detail Page
+- Product Gallery
+- Related Products
+
+### 🏢 Company
+- About Company
+- Vision & Mission
+- Company Story
+- Craftsmanship Process
+
+### 🖼 Gallery
+- Responsive Gallery
+- Masonry Layout
+- Hover Animation
+- Image Preview
+
+### 📞 Contact
+- Premium Hero Banner
+- Contact Information
+- WhatsApp CTA
+- Embedded Google Maps
+- Contact Form UI
+
+---
+
+## 🎨 Design Principles
+
+The website follows a luxury minimalist design inspired by premium furniture brands.
+
+- Clean Layout
+- Elegant Typography
+- Soft Neutral Colors
+- Large Visual Images
+- Spacious White Space
+- Smooth Animations
+- Consistent UI Components
+
+---
+
+## 🚀 Tech Stack
+
+- Next.js 15
+- React
+- TypeScript
+- Tailwind CSS
+- Framer Motion
+- Lucide React
+- Radix UI
+- GSAP (optional)
+
+---
+
+## 📱 Responsive
+
+Designed for all screen sizes.
+
+- Desktop
+- Laptop
+- Tablet
+- Mobile
+
+---
+
+## ⚡ Performance Goals
+
+- Responsive Design
+- SEO Friendly
+- Accessibility
+- Fast Loading
+- Image Optimization
+- Lazy Loading
+- Smooth Scroll
+- Lighthouse Optimized
+
+---
+
+## 📂 Project Structure
+
+```
+app/
+components/
+config/
+data/
+design/
+hooks/
+lib/
+public/
+services/
+```
+
+---
+
+## 🎯 Current Pages
+
+- Home
+- Products
+- Product Detail
+- About
+- Gallery
+- Contact
+
+---
+
+## 🛠 Future Development
+
+This project is prepared to be expanded with an administration system.
+
+Future features include:
+
+- Admin Dashboard
+- Authentication
+- Product CRUD
+- Gallery CRUD
+- Banner CRUD
+- FAQ CRUD
+- Testimonial CRUD
+- Customer Inquiry Management
+- Image Upload
+- Database Integration
+- REST API
+- CMS
+
+---
+
+## 💻 Getting Started
+
+Clone this repository
+
+```bash
+git clone https://github.com/izza1224/mebel-kriya-web.git
+```
+
+Go to project
+
+```bash
+cd mebel-kriya-web
+```
+
+Install dependencies
+
+```bash
+npm install
+```
+
+Run development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Build production
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+## 👨‍💻 Author
 
-To learn more about Next.js, take a look at the following resources:
+**Izza**
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+GitHub:
+https://github.com/izza1224
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 📄 License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is created for educational purposes and portfolio showcase.
