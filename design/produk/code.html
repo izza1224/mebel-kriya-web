@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Luxe Interiors | Koleksi Furnitur Eksklusif</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffdf9f",
+                    "background": "#fcf9f8",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed-dim": "#cfc5b9",
+                    "surface-container-highest": "#e5e2e1",
+                    "surface-container-high": "#eae7e7",
+                    "on-secondary-container": "#686257",
+                    "surface-tint": "#755844",
+                    "inverse-surface": "#303030",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed-variant": "#5b412e",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#69511b",
+                    "secondary": "#645d53",
+                    "surface-variant": "#e5e2e1",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#f3f0ef",
+                    "on-primary-fixed": "#2b1707",
+                    "surface-container": "#f0eded",
+                    "on-tertiary-container": "#e6c584",
+                    "surface-container-low": "#f6f3f2",
+                    "secondary-container": "#e8ded1",
+                    "primary": "#523826",
+                    "primary-fixed-dim": "#e5bfa6",
+                    "on-surface": "#1b1c1c",
+                    "outline": "#81756d",
+                    "primary-fixed": "#ffdcc5",
+                    "tertiary": "#4f3a04",
+                    "surface": "#fcf9f8",
+                    "on-secondary-fixed": "#1f1b13",
+                    "surface-dim": "#dcd9d9",
+                    "on-surface-variant": "#4f453e",
+                    "surface-bright": "#fcf9f8",
+                    "on-tertiary-fixed-variant": "#5a430e",
+                    "tertiary-fixed-dim": "#e3c281",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#ebe1d4",
+                    "on-secondary-fixed-variant": "#4c463c",
+                    "primary-container": "#6b4f3b",
+                    "on-background": "#1b1c1c",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#e5bfa6",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#261a00",
+                    "on-primary-container": "#e9c2a9",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#d3c4bb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "margin-desktop": "80px",
+                    "gutter": "24px",
+                    "section-gap": "120px",
+                    "unit": "8px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Playfair Display"],
+                    "body-lg": ["Inter"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "30px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .product-card:hover .quick-view-overlay {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .filter-chip.active {
+            @apply bg-primary text-white;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-black/80 backdrop-blur-md shadow-[0_20px_40px_rgba(107,79,59,0.05)] border-b border-white/20">
+<nav class="flex justify-between items-center h-20 px-5 md:px-margin-desktop max-w-container-max mx-auto">
+<div class="font-display-lg text-headline-md text-primary dark:text-primary-fixed tracking-tight uppercase">LUXE INTERIORS</div>
+<div class="hidden md:flex items-center space-x-10">
+<a class="font-body-md text-body-md tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Beranda</a>
+<a class="font-body-md text-body-md tracking-widest text-primary border-b-2 border-tertiary pb-1 transition-all duration-300" href="#">Produk</a>
+<a class="font-body-md text-body-md tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Tentang Kami</a>
+<a class="font-body-md text-body-md tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Galeri</a>
+<a class="font-body-md text-body-md tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Kontak</a>
+</div>
+<div class="flex items-center space-x-6">
+<button class="text-on-surface-variant hover:opacity-80 transition-all">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="text-on-surface-variant hover:opacity-80 transition-all">
+<span class="material-symbols-outlined">chat</span>
+</button>
+<button class="md:hidden text-on-surface-variant">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+</header>
+<main class="pt-32 pb-section-gap">
+<!-- Hero Section & Filters -->
+<section class="max-w-container-max mx-auto px-5 md:px-margin-desktop mb-16">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
+<div class="max-w-2xl">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-6 leading-tight">Kurasi Furnitur <br/><span class="italic font-normal">Terbaik</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">Jelajahi koleksi furnitur buatan tangan kami yang eksklusif, di mana keahlian tradisional bertemu dengan kemewahan minimalis modern.</p>
+</div>
+<div class="flex items-center gap-4 bg-surface-container-low p-2 rounded-full border border-outline-variant/30">
+<span class="material-symbols-outlined ml-4 text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-48 md:w-64 placeholder:text-outline-variant" placeholder="Cari koleksi..." type="text"/>
+</div>
+</div>
+<!-- Horizontal Category Filter -->
+<div class="flex overflow-x-auto scrollbar-hide gap-4 pb-4 border-b border-outline-variant/20">
+<button class="px-8 py-3 rounded-full bg-primary text-on-primary font-label-caps text-label-caps whitespace-nowrap transition-all duration-300">Semua Koleksi</button>
+<button class="px-8 py-3 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-secondary-container font-label-caps text-label-caps whitespace-nowrap transition-all duration-300">Kursi</button>
+<button class="px-8 py-3 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-secondary-container font-label-caps text-label-caps whitespace-nowrap transition-all duration-300">Meja</button>
+<button class="px-8 py-3 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-secondary-container font-label-caps text-label-caps whitespace-nowrap transition-all duration-300">Sofa</button>
+<button class="px-8 py-3 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-secondary-container font-label-caps text-label-caps whitespace-nowrap transition-all duration-300">Tempat Tidur</button>
+<button class="px-8 py-3 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-secondary-container font-label-caps text-label-caps whitespace-nowrap transition-all duration-300">Lampu</button>
+<button class="px-8 py-3 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-secondary-container font-label-caps text-label-caps whitespace-nowrap transition-all duration-300">Penyimpanan</button>
+</div>
+</section>
+<!-- Product Grid -->
+<section class="max-w-container-max mx-auto px-5 md:px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-gutter gap-y-16">
+<!-- Product Card 1 -->
+<div class="group product-card flex flex-col">
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl mb-6 bg-surface-container-low transition-all duration-500 hover:shadow-[0_20px_40px_rgba(107,79,59,0.08)]">
+<img alt="Kursi santai Aurelius" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-GSJ2fBvsnDXmYdSLcMzcyBDZMsrPicS2XNyu1FV6-K18OLv7v5ylkil8KzCQLbiy7C-8uRu8YfZPBlIx19oMUz88epy6_-5KhMS5Tow-UH5DJtMMWlYjU_pL0fqrIXVjLf1hwTKuRhyZSiQ26vmmyKneYQb-bYDAaHAAM1n6Lf44M_8yvwb9cHB5EyiuPThWLAfm7WRFuQil0A_lTYs5FtQP_VOyxzvkb5HiEZWmn30X99Vukx2a"/>
+<div class="quick-view-overlay absolute inset-0 bg-primary/10 opacity-0 transition-all duration-300 flex items-center justify-center translate-y-4 group-hover:translate-y-0 group-hover:opacity-100 backdrop-blur-[2px]">
+<button class="bg-white text-primary px-8 py-3 rounded-full font-label-caps text-label-caps shadow-lg hover:bg-primary hover:text-white transition-colors duration-300">Lihat Detail</button>
+</div>
+<div class="absolute top-4 left-4">
+<span class="bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-label-caps tracking-widest uppercase">Koleksi Terbaru</span>
+</div>
+</div>
+<div class="flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md leading-tight group-hover:text-primary transition-colors">Aurelius Lounge Chair</h3>
+</div>
+<p class="text-on-surface-variant font-body-md text-sm mb-6 line-clamp-2">Rangka kayu walnut solid dengan pelapis bouclé Italia premium. Dirancang untuk kenyamanan maksimal dan kesan abadi.</p>
+<div class="mt-auto">
+<button class="w-full flex items-center justify-center gap-2 bg-primary-container text-on-primary-container py-4 rounded-xl hover:bg-primary hover:text-on-primary transition-all duration-300 group/btn active:scale-[0.98]">
+<span class="material-symbols-outlined text-sm">chat</span>
+<span class="font-label-caps text-label-caps">Tanya Harga via WhatsApp</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group product-card flex flex-col">
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl mb-6 bg-surface-container-low transition-all duration-500 hover:shadow-[0_20px_40px_rgba(107,79,59,0.08)]">
+<img alt="Meja makan Elysian" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBW_yGEkvda8z7bHwyGCS5xjlvMmPcPBohyLsp0PYrNgzzcymzQ0yf4nTkbxdlfGeApexlu8dYCP4uQRLaFMqGYmhH8XgPGkDpX-BuCDX6RDp71Ym3GU-aQUfgHKg_gtnAgOXEDpZ-6f70FtEWIS9Tu5LHMZirnUW4asKDVRaq4IVwPWRLxBPV1ZCs0wcRrRuJ5ujmN2ySpW6-mlw5DaKEF0n-jQXemMJQYAS-tNFQScjv_D9H0IxpM"/>
+<div class="quick-view-overlay absolute inset-0 bg-primary/10 opacity-0 transition-all duration-300 flex items-center justify-center translate-y-4 group-hover:translate-y-0 group-hover:opacity-100 backdrop-blur-[2px]">
+<button class="bg-white text-primary px-8 py-3 rounded-full font-label-caps text-label-caps shadow-lg hover:bg-primary hover:text-white transition-colors duration-300">Lihat Detail</button>
+</div>
+</div>
+<div class="flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md leading-tight group-hover:text-primary transition-colors">Elysian Dining Table</h3>
+</div>
+<p class="text-on-surface-variant font-body-md text-sm mb-6 line-clamp-2">Ekspresi monolitik dari kayu oak Nordik. Dilengkapi sistem penyambungan unik yang terlihat indah melalui permukaan meja.</p>
+<div class="mt-auto">
+<button class="w-full flex items-center justify-center gap-2 bg-primary-container text-on-primary-container py-4 rounded-xl hover:bg-primary hover:text-on-primary transition-all duration-300 group/btn active:scale-[0.98]">
+<span class="material-symbols-outlined text-sm">chat</span>
+<span class="font-label-caps text-label-caps">Tanya Harga via WhatsApp</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group product-card flex flex-col">
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl mb-6 bg-surface-container-low transition-all duration-500 hover:shadow-[0_20px_40px_rgba(107,79,59,0.08)]">
+<img alt="Tempat tidur Nocturne" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfPlcmhKQo5ETkSqeL92di991fMGgtKLZ8w0Yp1-DzPaINRl6BL16aHMvsrWIVeYX4wi4qQVsq_ej6v6VlPCWtetHuMfq7wDCDCm2H1dyYixYrz0ylpLRYC0pe7FA2OHWEvwed_b1CSRNbjNq_lvH1VjiH6X9oLQKlvogdCzDEMH-NszjypJxOUHzS9a-_8HT4mYMqUA3CHrc3hftalvkuowNK5qScmh9BgdaRQ_RXR5Sfh0HsWh6j"/>
+<div class="quick-view-overlay absolute inset-0 bg-primary/10 opacity-0 transition-all duration-300 flex items-center justify-center translate-y-4 group-hover:translate-y-0 group-hover:opacity-100 backdrop-blur-[2px]">
+<button class="bg-white text-primary px-8 py-3 rounded-full font-label-caps text-label-caps shadow-lg hover:bg-primary hover:text-white transition-colors duration-300">Lihat Detail</button>
+</div>
+<div class="absolute top-4 right-4">
+<span class="bg-tertiary text-on-tertiary px-3 py-1 rounded-full text-[10px] font-label-caps tracking-widest uppercase">Eksklusif</span>
+</div>
+</div>
+<div class="flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md leading-tight group-hover:text-primary transition-colors">Nocturne Bed Frame</h3>
+</div>
+<p class="text-on-surface-variant font-body-md text-sm mb-6 line-clamp-2">Tempat peristirahatan profil rendah berlapis beludru Italia. Dibuat dengan sistem penyangga baja tersembunyi untuk kestabilan tanpa suara.</p>
+<div class="mt-auto">
+<button class="w-full flex items-center justify-center gap-2 bg-primary-container text-on-primary-container py-4 rounded-xl hover:bg-primary hover:text-on-primary transition-all duration-300 group/btn active:scale-[0.98]">
+<span class="material-symbols-outlined text-sm">chat</span>
+<span class="font-label-caps text-label-caps">Tanya Harga via WhatsApp</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group product-card flex flex-col">
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl mb-6 bg-surface-container-low transition-all duration-500 hover:shadow-[0_20px_40px_rgba(107,79,59,0.08)]">
+<img alt="Lampu lantai Solstice" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzrxJuYqezSXcUJ46_cisKC4COOQhCsuhrV2qswmwRSLg_YTKchRhsLSkebV6VybgTN5G8hhHseIwNQp5neJ3bouBEIRTUcyaSe371cS1Ucy7Pr3u6a9fxhu9uQK94OothkSeuWlpHxp85_COq1zcOCtZqPYu0VAdqkVZpoF0VeVAR9uiH8T0YXoZtD8cEHbjWjsXPMeLAjzfLajUyy_MEEL2w6jKBABihxTemtalnK6QYYOfDzeDf"/>
+<div class="quick-view-overlay absolute inset-0 bg-primary/10 opacity-0 transition-all duration-300 flex items-center justify-center translate-y-4 group-hover:translate-y-0 group-hover:opacity-100 backdrop-blur-[2px]">
+<button class="bg-white text-primary px-8 py-3 rounded-full font-label-caps text-label-caps shadow-lg hover:bg-primary hover:text-white transition-colors duration-300">Lihat Detail</button>
+</div>
+</div>
+<div class="flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md leading-tight group-hover:text-primary transition-colors">Solstice Floor Lamp</h3>
+</div>
+<p class="text-on-surface-variant font-body-md text-sm mb-6 line-clamp-2">Kuningan sikat dan kaca tiup tangan. Sebuah patung bercahaya yang menentukan atmosfer ruang tamu modern mana pun.</p>
+<div class="mt-auto">
+<button class="w-full flex items-center justify-center gap-2 bg-primary-container text-on-primary-container py-4 rounded-xl hover:bg-primary hover:text-on-primary transition-all duration-300 group/btn active:scale-[0.98]">
+<span class="material-symbols-outlined text-sm">chat</span>
+<span class="font-label-caps text-label-caps">Tanya Harga via WhatsApp</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="group product-card flex flex-col">
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl mb-6 bg-surface-container-low transition-all duration-500 hover:shadow-[0_20px_40px_rgba(107,79,59,0.08)]">
+<img alt="Sideboard Vanguard" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBM3EORhpHP6KwC4q1YpHT5A9I2EikBFN8PJQ5BDLkPIxWlJ4Y91vSF-PshNiZ_sBbeLR7rcPP8-2988zgYtFTIfhZUIj-EQ9zDXs4RLZ-Vjbt90HDf_bbBw2ujQD7ahoals3p6rcxS9IoZVFWWbxyw5wYIX5gu0-jshEOAVB_jF0ElximD-zNIW_2gkOFkU4qJ5zMLs2YRMRdiJ3Ut9Yri0-4RzP3ZaTF7eNqz5vVPQxsoQMpXS85g"/>
+<div class="quick-view-overlay absolute inset-0 bg-primary/10 opacity-0 transition-all duration-300 flex items-center justify-center translate-y-4 group-hover:translate-y-0 group-hover:opacity-100 backdrop-blur-[2px]">
+<button class="bg-white text-primary px-8 py-3 rounded-full font-label-caps text-label-caps shadow-lg hover:bg-primary hover:text-white transition-colors duration-300">Lihat Detail</button>
+</div>
+</div>
+<div class="flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md leading-tight group-hover:text-primary transition-colors">Vanguard Sideboard</h3>
+</div>
+<p class="text-on-surface-variant font-body-md text-sm mb-6 line-clamp-2">Kayu ash bernuansa eboni dengan perangkat keras kuningan solid. Menawarkan penyimpanan luas dalam profil arsitektural yang ramping.</p>
+<div class="mt-auto">
+<button class="w-full flex items-center justify-center gap-2 bg-primary-container text-on-primary-container py-4 rounded-xl hover:bg-primary hover:text-on-primary transition-all duration-300 group/btn active:scale-[0.98]">
+<span class="material-symbols-outlined text-sm">chat</span>
+<span class="font-label-caps text-label-caps">Tanya Harga via WhatsApp</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 6 -->
+<div class="group product-card flex flex-col">
+<div class="relative aspect-[4/5] overflow-hidden rounded-xl mb-6 bg-surface-container-low transition-all duration-500 hover:shadow-[0_20px_40px_rgba(107,79,59,0.08)]">
+<img alt="Sofa modular Cloud" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDskKQ2euCjX_wpcSXa-ugLNgONxiMaXIeYQJw2RjjPvCXQ9YuFZFARMdcL8ye9XBNgGF8619M79cT5ifIol5q8dWrDw0sxiKVJ65SR2POLAyj7Db7vzEwDf_cNQpRWwtrymXMZaGpZDO7mdeV-A8Xlmew4OQmkfYxSmnLRguGIVQcJgSfASMU8mfKifzB-tPkYy3p_0vzaOZ_1w818lrOvfvGTDkx6VHEFUHBhV3QnR9DTSMGqGpYL"/>
+<div class="quick-view-overlay absolute inset-0 bg-primary/10 opacity-0 transition-all duration-300 flex items-center justify-center translate-y-4 group-hover:translate-y-0 group-hover:opacity-100 backdrop-blur-[2px]">
+<button class="bg-white text-primary px-8 py-3 rounded-full font-label-caps text-label-caps shadow-lg hover:bg-primary hover:text-white transition-colors duration-300">Lihat Detail</button>
+</div>
+</div>
+<div class="flex flex-col flex-grow">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md leading-tight group-hover:text-primary transition-colors">Cloud Modular Sofa</h3>
+</div>
+<p class="text-on-surface-variant font-body-md text-sm mb-6 line-clamp-2">Kemewahan adaptif untuk rumah modern. Sistem modul empuk yang dapat dikonfigurasi ulang sesuai kebutuhan pertemuan Anda.</p>
+<div class="mt-auto">
+<button class="w-full flex items-center justify-center gap-2 bg-primary-container text-on-primary-container py-4 rounded-xl hover:bg-primary hover:text-on-primary transition-all duration-300 group/btn active:scale-[0.98]">
+<span class="material-symbols-outlined text-sm">chat</span>
+<span class="font-label-caps text-label-caps">Tanya Harga via WhatsApp</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination / Load More -->
+<div class="mt-24 flex flex-col items-center">
+<p class="text-on-surface-variant font-body-md mb-6">Menampilkan 6 dari 42 karya istimewa</p>
+<button class="border border-primary text-primary px-12 py-4 rounded-full font-label-caps text-label-caps hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95">Lihat Koleksi Lainnya</button>
+</div>
+</section>
+<!-- Bespoke Section CTA -->
+<section class="mt-section-gap bg-surface-container py-section-gap overflow-hidden">
+<div class="max-w-container-max mx-auto px-5 md:px-margin-desktop grid md:grid-cols-2 items-center gap-16">
+<div class="relative">
+<div class="absolute -top-10 -left-10 w-40 h-40 bg-tertiary/10 rounded-full blur-3xl"></div>
+<h2 class="font-display-lg text-headline-lg mb-8 leading-tight">Visi Anda, <br/>Keahlian Kami.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-md">Layanan pesanan khusus kami memungkinkan Anda menyesuaikan bahan, dimensi, dan sentuhan akhir. Berkolaborasi langsung dengan pengrajin ahli kami untuk menciptakan furnitur yang unik bagi Anda.</p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-primary text-on-primary px-10 py-4 rounded-full font-label-caps text-label-caps hover:shadow-xl transition-all">Jadwalkan Konsultasi</button>
+<button class="border border-outline text-on-surface px-10 py-4 rounded-full font-label-caps text-label-caps hover:bg-white transition-all">Pelajari Lebih Lanjut</button>
+</div>
+</div>
+<div class="relative">
+<div class="aspect-square rounded-2xl overflow-hidden shadow-2xl">
+<img alt="Pengrajin bekerja" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdfZPkH8HtkEmnveiPDkENxrGn0tHUv3Lcl26oKw8Kud2mUu2EaNlBzVBtnSwl_82pRlq8vwcG8I2_SANQ3PGJWVoJbz7UuTt7ZBhrpy2SrpDV40LnFqvzF5qPhmVDaMcV7WyiBgc8WU-6l9iNy6OcVckUSHxQ93YIRSK4B2LGX9ydjn9kzMpROX0huzLpWEeKLdzgG0kA91il77lrh3s0xaP9HepkuyqC29t7KudPy0YVtifC4bXw"/>
+</div>
+<div class="absolute -bottom-6 -right-6 bg-white p-8 rounded-xl shadow-xl max-w-[200px] hidden lg:block">
+<p class="font-display-lg text-display-lg text-tertiary mb-0">25+</p>
+<p class="font-label-caps text-[10px] tracking-widest uppercase text-outline">Tahun Warisan Keahlian</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-dim border-t border-outline-variant dark:border-outline py-section-gap px-5 md:px-margin-desktop">
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<!-- Brand Column -->
+<div class="space-y-6">
+<div class="font-display-lg text-headline-lg text-primary dark:text-primary-fixed uppercase">LUXE INTERIORS</div>
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant dark:text-secondary-fixed-dim">Menciptakan keanggunan abadi untuk rumah modern. Furnitur pesanan khusus yang disesuaikan dengan selera eksklusif Anda.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-highest text-primary hover:bg-primary hover:text-white transition-colors duration-200" href="#"><span class="material-symbols-outlined text-sm">public</span></a>
+<a class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-highest text-primary hover:bg-primary hover:text-white transition-colors duration-200" href="#"><span class="material-symbols-outlined text-sm">alternate_email</span></a>
+<a class="w-10 h-10 flex items-center justify-center rounded-full bg-surface-container-highest text-primary hover:bg-primary hover:text-white transition-colors duration-200" href="#"><span class="material-symbols-outlined text-sm">share</span></a>
+</div>
+</div>
+<!-- Links Column 1 -->
+<div>
+<h4 class="font-label-caps text-label-caps text-primary mb-8 tracking-widest uppercase">Kisah Brand</h4>
+<ul class="space-y-4">
+<li><a class="font-body-md text-body-md text-on-secondary-fixed-variant dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-200" href="#">Warisan Kami</a></li>
+<li><a class="font-body-md text-body-md text-on-secondary-fixed-variant dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-200" href="#">Keahlian Tangan</a></li>
+<li><a class="font-body-md text-body-md text-on-secondary-fixed-variant dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-200" href="#">Keberlanjutan</a></li>
+<li><a class="font-body-md text-body-md text-on-secondary-fixed-variant dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-200" href="#">Jurnal</a></li>
+</ul>
+</div>
+<!-- Links Column 2 -->
+<div>
+<h4 class="font-label-caps text-label-caps text-primary mb-8 tracking-widest uppercase">Tautan Cepat</h4>
+<ul class="space-y-4">
+<li><a class="font-body-md text-body-md text-on-secondary-fixed-variant dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-200" href="#">Semua Koleksi</a></li>
+<li><a class="font-body-md text-body-md text-on-secondary-fixed-variant dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-200" href="#">Kebijakan Pengiriman</a></li>
+<li><a class="font-body-md text-body-md text-on-secondary-fixed-variant dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-200" href="#">Kebijakan Privasi</a></li>
+<li><a class="font-body-md text-body-md text-on-secondary-fixed-variant dark:text-secondary-fixed-dim hover:text-primary transition-colors duration-200" href="#">Hubungi Kami</a></li>
+</ul>
+</div>
+<!-- Address Column -->
+<div>
+<h4 class="font-label-caps text-label-caps text-primary mb-8 tracking-widest uppercase">Kunjungi Kami</h4>
+<address class="not-italic space-y-4">
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant dark:text-secondary-fixed-dim">124 Savile Row,<br/>Mayfair, London<br/>W1S 3PR</p>
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant dark:text-secondary-fixed-dim">Sen - Sab: 10:00 - 19:00<br/>Min: Hanya Dengan Perjanjian</p>
+</address>
+</div>
+</div>
+<div class="max-w-container-max mx-auto mt-24 pt-8 border-t border-outline-variant/30 flex flex-col md:flex-row justify-between items-center gap-6">
+<p class="font-body-md text-sm text-outline">© 2024 Luxe Interiors. Bespoke Craftsmanship.</p>
+<div class="flex gap-8">
+<a class="font-label-caps text-[10px] tracking-widest text-outline hover:text-primary uppercase transition-colors" href="#">Instagram</a>
+<a class="font-label-caps text-[10px] tracking-widest text-outline hover:text-primary uppercase transition-colors" href="#">TikTok</a>
+<a class="font-label-caps text-[10px] tracking-widest text-outline hover:text-primary uppercase transition-colors" href="#">Pinterest</a>
+</div>
+</div>
+</footer>
+<script>
+    // Smooth reveal animation on scroll
+    const observerOptions = {
+        threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('opacity-100', 'translate-y-0');
+                entry.target.classList.remove('opacity-0', 'translate-y-10');
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.product-card').forEach(card => {
+        card.classList.add('opacity-0', 'translate-y-10', 'transition-all', 'duration-700');
+        observer.observe(card);
+    });
+</script>
+</body></html>

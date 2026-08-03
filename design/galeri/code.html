@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Galeri | LUXE INTERIORS</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffdf9f",
+                    "background": "#fcf9f8",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed-dim": "#cfc5b9",
+                    "surface-container-highest": "#e5e2e1",
+                    "surface-container-high": "#eae7e7",
+                    "on-secondary-container": "#686257",
+                    "surface-tint": "#755844",
+                    "inverse-surface": "#303030",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed-variant": "#5b412e",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#69511b",
+                    "secondary": "#645d53",
+                    "surface-variant": "#e5e2e1",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#f3f0ef",
+                    "on-primary-fixed": "#2b1707",
+                    "surface-container": "#f0eded",
+                    "on-tertiary-container": "#e6c584",
+                    "surface-container-low": "#f6f3f2",
+                    "secondary-container": "#e8ded1",
+                    "primary": "#523826",
+                    "primary-fixed-dim": "#e5bfa6",
+                    "on-surface": "#1b1c1c",
+                    "outline": "#81756d",
+                    "primary-fixed": "#ffdcc5",
+                    "tertiary": "#4f3a04",
+                    "surface": "#fcf9f8",
+                    "on-secondary-fixed": "#1f1b13",
+                    "surface-dim": "#dcd9d9",
+                    "on-surface-variant": "#4f453e",
+                    "surface-bright": "#fcf9f8",
+                    "on-tertiary-fixed-variant": "#5a430e",
+                    "tertiary-fixed-dim": "#e3c281",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#ebe1d4",
+                    "on-secondary-fixed-variant": "#4c463c",
+                    "primary-container": "#6b4f3b",
+                    "on-background": "#1b1c1c",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#e5bfa6",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#261a00",
+                    "on-primary-container": "#e9c2a9",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#d3c4bb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "margin-desktop": "80px",
+                    "gutter": "24px",
+                    "section-gap": "120px",
+                    "unit": "8px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Playfair Display"],
+                    "body-lg": ["Inter"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "30px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 24px;
+        }
+        @media (min-width: 768px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 24px;
+        }
+        .reveal-on-hover {
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .masonry-item:hover .reveal-on-hover {
+            opacity: 1;
+        }
+        .image-zoom {
+            transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .masonry-item:hover .image-zoom {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+<!-- Top Navigation -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-black/80 backdrop-blur-md shadow-[0_20px_40px_rgba(107,79,59,0.05)] h-20 flex justify-between items-center px-margin-desktop max-w-container-max mx-auto left-0 right-0">
+<div class="font-display-lg text-headline-md text-primary">LUXE INTERIORS</div>
+<!-- Desktop Nav Links -->
+<div class="hidden md:flex items-center gap-10">
+<a class="text-on-surface-variant hover:text-primary transition-all duration-300 font-body-md text-body-md tracking-widest" href="#">Beranda</a>
+<a class="text-on-surface-variant hover:text-primary transition-all duration-300 font-body-md text-body-md tracking-widest" href="#">Produk</a>
+<a class="text-on-surface-variant hover:text-primary transition-all duration-300 font-body-md text-body-md tracking-widest" href="#">Tentang Kami</a>
+<a class="text-primary border-b-2 border-tertiary pb-1 font-body-md text-body-md tracking-widest" href="#">Galeri</a>
+<a class="text-on-surface-variant hover:text-primary transition-all duration-300 font-body-md text-body-md tracking-widest" href="#">Kontak</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary hover:opacity-80 transition-all duration-300">chat</button>
+<button class="md:hidden material-symbols-outlined text-primary">menu</button>
+</div>
+</nav>
+<!-- Header Section -->
+<header class="pt-40 pb-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="max-w-3xl">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-6">Inspirasi dalam Setiap Detail</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                Jelajahi kurasi galeri ruang hunian eksklusif kami. Dari kediaman pribadi hingga inspirasi editorial, temukan bagaimana furnitur kerajinan tangan kami mengubah lingkungan menjadi tempat perlindungan dengan kemewahan yang tenang.
+            </p>
+</div>
+</header>
+<!-- Filter Bar -->
+<div class="sticky top-20 z-40 bg-background/90 backdrop-blur-sm py-8 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<div class="flex flex-wrap items-center gap-4 border-b border-outline-variant pb-6">
+<button class="px-6 py-2 rounded-full bg-primary text-on-primary font-label-caps text-label-caps transition-all duration-300 active:scale-95">Semua Proyek</button>
+<button class="px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary font-label-caps text-label-caps transition-all duration-300 active:scale-95">Ruang Tamu</button>
+<button class="px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary font-label-caps text-label-caps transition-all duration-300 active:scale-95">Kamar Tidur</button>
+<button class="px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary font-label-caps text-label-caps transition-all duration-300 active:scale-95">Ruang Makan</button>
+<button class="px-6 py-2 rounded-full border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary font-label-caps text-label-caps transition-all duration-300 active:scale-95">Ruang Kerja</button>
+</div>
+</div>
+<!-- Masonry Gallery -->
+<main class="px-margin-mobile md:px-margin-desktop py-12 max-w-container-max mx-auto">
+<div class="masonry-grid">
+<!-- Item 1 -->
+<div class="masonry-item group relative overflow-hidden rounded-xl bg-surface shadow-[0_20px_40px_rgba(107,79,59,0.05)]">
+<img class="w-full image-zoom" data-alt="A sun-drenched, minimalist living room featuring a bespoke walnut coffee table and a plush cream-colored modular sofa." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoAl3K654JX1NxtRPzWMH8QSSlxzDY0KOk59-bWPhmEocyZ9r7VRQcdtL-tVfsweVe522LfNp5Tn-067uudgA966P-cV1m05KMgfbKdotCkK-WAfKAGaC4-xg9Go44iVlXOKJhU9zI0HAQ5VirX5R5KwCWmWJ9kADJhUbUZQqxYCNL0gnA3tL0EcI23OkG5OwXoSNWMQfitoWXsq1RaYBKoz-LY9iMba3rQFCvry07dcTQPPWHQllB"/>
+<div class="reveal-on-hover absolute inset-0 bg-primary-container/40 flex flex-col justify-end p-8 text-white">
+<span class="font-label-caps text-label-caps uppercase tracking-widest mb-2">Proyek Selesai</span>
+<h3 class="font-headline-md text-headline-md leading-tight mb-2">Kediaman Mayfair</h3>
+<p class="font-body-md opacity-90">Set Ruang Tamu kustom berbahan kayu Kenari solid.</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="masonry-item group relative overflow-hidden rounded-xl bg-surface shadow-[0_20px_40px_rgba(107,79,59,0.05)]">
+<img class="w-full image-zoom" data-alt="Close-up of a high-end dining table setup." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6WqhEdRfDxoAM8MgwT26Q4umR7B9gkapYzIypOOkl0GSnwSDexZuw9J_YEpnxgDJLkDr9SoCg0f6ruzvdxR2SVWiTHwCaLgUpZJidEzp4NQ3tYa7PiiJUFAfSqyNMtVkOlhYIfbi9ntMfz-lVJX8Hw4JG2-g-wo5bTIEElVq8zVbTTOgVMvA2i5PqNw6s3vGH4s0panqExS0D8IQoxUPfjrpxC1N72z1RpF5is60RsaFMqZ1qgT0x"/>
+<div class="reveal-on-hover absolute inset-0 bg-primary-container/40 flex flex-col justify-end p-8 text-white">
+<span class="font-label-caps text-label-caps uppercase tracking-widest mb-2">Inspirasi Interior</span>
+<h3 class="font-headline-md text-headline-md leading-tight mb-2">Jamuan Artistik</h3>
+<p class="font-body-md opacity-90">Tekstur terkurasi untuk momen yang intim.</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="masonry-item group relative overflow-hidden rounded-xl bg-surface shadow-[0_20px_40px_rgba(107,79,59,0.05)]">
+<img class="w-full image-zoom" data-alt="A serene master bedroom with a low-profile platform bed." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl8cd_bC_fDDPLjPOSI5QJ2xgBeXHVTlRYQuLCvIM2C9vS534kHo-s4dWTMalSougI-g0PDBNB802-IjsLbRnDqLOXMwQaXD96P6Nj0Asx_8dXQmbqhQjeetmelK26UXvZIIZzrqwEwA7z0HMrX6Ipu_G_H5ALK3E5Nycx-8BZyXtOa-tSnkiUvd6D-cVJPFkI0KBPsUsHcud-zRfALlLWKYwpVBJw9OUCUS96ZWebIkwclleNv8q9"/>
+<div class="reveal-on-hover absolute inset-0 bg-primary-container/40 flex flex-col justify-end p-8 text-white">
+<span class="font-label-caps text-label-caps uppercase tracking-widest mb-2">Proyek Selesai</span>
+<h3 class="font-headline-md text-headline-md leading-tight mb-2">Suite Kyoto</h3>
+<p class="font-body-md opacity-90">Kamar tidur minimalis dengan tekstur linen yang menenangkan.</p>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="masonry-item group relative overflow-hidden rounded-xl bg-surface shadow-[0_20px_40px_rgba(107,79,59,0.05)]">
+<img class="w-full image-zoom" data-alt="A modern home office with a floating walnut desk." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTLWqQaYEeDeZpaSoXfEM3LE8GmRJbXyLBjrQxK0ULdKHXsyjOcW1-5FJmR5jKErUHsrHDAO1_KyHDPwL4nk2d1PhKtOJZGq87EMVoIav6n94DPbxF0tnxL7HtQVkjKQI0lE7_0CjKgcsm5f08GtVCweGCPYHZGbLIvuPfVwGV0gEjNmHo9aGcN9diaUqeV9iE70oVyfbl2e3TK-AGtxAmvKGInxk1aHOuDV8UG7T8K-hk16MqXpve"/>
+<div class="reveal-on-hover absolute inset-0 bg-primary-container/40 flex flex-col justify-end p-8 text-white">
+<span class="font-label-caps text-label-caps uppercase tracking-widest mb-2">Inspirasi Interior</span>
+<h3 class="font-headline-md text-headline-md leading-tight mb-2">Atelier Kreatif</h3>
+<p class="font-body-md opacity-90">Di mana produktivitas berpadu dengan desain abadi.</p>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="masonry-item group relative overflow-hidden rounded-xl bg-surface shadow-[0_20px_40px_rgba(107,79,59,0.05)]">
+<img class="w-full image-zoom" data-alt="An expansive open-concept living area with soaring ceilings." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHacRjgW9upPicWzgtL8opzaiPzeyu0gFVKjEWDuz8D7V5IhuivikI5BhW1DAtkeji0tz1caFKDmdqJc1b9WE9NEph2Z7lK2Inw7ApoSAwRunTopJMtXRrgwVETsTPNfzVIHDPtMjfp8cqp-f6fA871Wr4-SIesI9XHcAoIJwahPclpr20VduRFyuLGyK_dI8dm_9olc8aYM7fx0QwJxajXZQBhaso-hivu5EsXUR7DTLr_0oXZvsB"/>
+<div class="reveal-on-hover absolute inset-0 bg-primary-container/40 flex flex-col justify-end p-8 text-white">
+<span class="font-label-caps text-label-caps uppercase tracking-widest mb-2">Proyek Selesai</span>
+<h3 class="font-headline-md text-headline-md leading-tight mb-2">Vila Aspen</h3>
+<p class="font-body-md opacity-90">Furnitur skala besar untuk ruang yang monumental.</p>
+</div>
+</div>
+<!-- Item 6 -->
+<div class="masonry-item group relative overflow-hidden rounded-xl bg-surface shadow-[0_20px_40px_rgba(107,79,59,0.05)]">
+<img class="w-full image-zoom" data-alt="Close-up detail of a hand-stitched leather cabinet handle." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8lJ1-qZWe1MVN4UxmKcqgyfh0eWCYgMfIutA0fP2hN5uzNoRy6E6xMeYFT6K_0L7S1OZyn7ArXZ1XGmKeKo2gMNfGTSJTA-luUxU49n-7wtxBDfptl6Zim3F7AziZbq08kBPc8NzPM7ItXs-w8a2LrMJSKvOWN1bsUuxGJPbgw8tOUWDobxgdPa0uNquO6Qy8ZkMVDZqfsrhqIwKzjAhqzikCXVxvkrSG8CHNHt_yBHt3QoPcqJlu"/>
+<div class="reveal-on-hover absolute inset-0 bg-primary-container/40 flex flex-col justify-end p-8 text-white">
+<span class="font-label-caps text-label-caps uppercase tracking-widest mb-2">Inspirasi Interior</span>
+<h3 class="font-headline-md text-headline-md leading-tight mb-2">Studi Material</h3>
+<p class="font-body-md opacity-90">Harmoni sempurna antara kulit dan kayu ek.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Call to Action Section -->
+<section class="bg-surface-container-low py-section-gap px-margin-mobile md:px-margin-desktop">
+<div class="max-w-4xl mx-auto text-center">
+<h2 class="font-display-lg text-headline-lg-mobile md:text-display-lg text-primary mb-8">Wujudkan Inspirasi Ini di Rumah Anda</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-12">
+                Konsultan desain kami siap membantu Anda menciptakan ruang yang mencerminkan estetika dan gaya hidup unik Anda. Mari mulai perjalanan Anda menuju kemewahan kustom.
+            </p>
+<a class="inline-flex items-center justify-center px-10 py-5 bg-primary text-on-primary font-label-caps text-label-caps tracking-widest rounded-full hover:bg-primary-container transition-all duration-300 shadow-lg active:scale-95 group" href="#">
+                Hubungi Kami
+                <span class="material-symbols-outlined ml-3 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-dim border-t border-outline-variant w-full py-section-gap px-margin-desktop">
+<div class="max-w-container-max mx-auto grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<!-- Brand Column -->
+<div class="flex flex-col gap-6">
+<div class="font-display-lg text-headline-lg text-primary">LUXE INTERIORS</div>
+<p class="font-body-md text-on-secondary-fixed-variant max-w-xs">
+                    Mengkurasi ruang hunian paling eksklusif di dunia melalui furnitur abadi dan kerajinan tangan kustom.
+                </p>
+</div>
+<!-- Quick Links -->
+<div class="flex flex-col gap-4">
+<h4 class="font-label-caps text-label-caps text-primary uppercase mb-2">Tautan Cepat</h4>
+<a class="text-on-secondary-fixed-variant hover:text-primary transition-colors duration-200" href="#">Kisah Brand</a>
+<a class="text-on-secondary-fixed-variant hover:text-primary transition-colors duration-200" href="#">Koleksi Kami</a>
+<a class="text-on-secondary-fixed-variant hover:text-primary transition-colors duration-200" href="#">Layanan Kustom</a>
+<a class="text-on-secondary-fixed-variant hover:text-primary transition-colors duration-200" href="#">Showroom</a>
+</div>
+<!-- Social & Community -->
+<div class="flex flex-col gap-4">
+<h4 class="font-label-caps text-label-caps text-primary uppercase mb-2">Terhubung</h4>
+<a class="text-on-secondary-fixed-variant hover:text-primary transition-colors duration-200" href="#">Instagram</a>
+<a class="text-on-secondary-fixed-variant hover:text-primary transition-colors duration-200" href="#">TikTok</a>
+<a class="text-on-secondary-fixed-variant hover:text-primary transition-colors duration-200" href="#">Pinterest</a>
+<a class="text-on-secondary-fixed-variant hover:text-primary transition-colors duration-200" href="#">LinkedIn</a>
+</div>
+<!-- Contact/Newsletter -->
+<div class="flex flex-col gap-4">
+<h4 class="font-label-caps text-label-caps text-primary uppercase mb-2">Tetap Terinspirasi</h4>
+<p class="font-body-md text-on-secondary-fixed-variant mb-2">Bergabunglah untuk mendapatkan pratayang eksklusif dan wawasan desain.</p>
+<div class="flex border-b border-outline">
+<input class="bg-transparent border-none focus:ring-0 w-full font-body-md text-on-surface py-2" placeholder="Alamat Email" type="email"/>
+<button class="material-symbols-outlined text-primary">east</button>
+</div>
+</div>
+</div>
+<!-- Copyright -->
+<div class="max-w-container-max mx-auto mt-20 pt-10 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-body-md text-on-secondary-fixed-variant text-sm">© 2024 Luxe Interiors. Bespoke Craftsmanship.</p>
+<div class="flex gap-8">
+<a class="font-body-md text-on-secondary-fixed-variant text-sm hover:text-primary" href="#">Kebijakan Privasi</a>
+<a class="font-body-md text-on-secondary-fixed-variant text-sm hover:text-primary" href="#">Ketentuan Layanan</a>
+</div>
+</div>
+</footer>
+<script>
+        // Simple filter logic simulation
+        document.querySelectorAll('button.font-label-caps').forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active classes from all
+                document.querySelectorAll('button.font-label-caps').forEach(btn => {
+                    btn.classList.remove('bg-primary', 'text-on-primary');
+                    btn.classList.add('border', 'border-outline-variant', 'text-on-surface-variant');
+                });
+                // Add active classes to this
+                this.classList.remove('border', 'border-outline-variant', 'text-on-surface-variant');
+                this.classList.add('bg-primary', 'text-on-primary');
+            });
+        });
+
+        // Sticky Navbar Reveal on Scroll
+        let lastScrollTop = 0;
+        const navbar = document.querySelector('nav');
+        window.addEventListener('scroll', function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > lastScrollTop && scrollTop > 100) {
+                // Scrolling down
+                navbar.style.transform = 'translateY(-100%)';
+            } else {
+                // Scrolling up
+                navbar.style.transform = 'translateY(0)';
+            }
+            lastScrollTop = scrollTop;
+        });
+    </script>
+</body></html>

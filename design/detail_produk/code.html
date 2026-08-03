@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kursi Santai Aurelius | Luxe Interiors</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#ffdf9f",
+                    "background": "#fcf9f8",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed-dim": "#cfc5b9",
+                    "surface-container-highest": "#e5e2e1",
+                    "surface-container-high": "#eae7e7",
+                    "on-secondary-container": "#686257",
+                    "surface-tint": "#755844",
+                    "inverse-surface": "#303030",
+                    "error": "#ba1a1a",
+                    "on-primary-fixed-variant": "#5b412e",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#69511b",
+                    "secondary": "#645d53",
+                    "surface-variant": "#e5e2e1",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#f3f0ef",
+                    "on-primary-fixed": "#2b1707",
+                    "surface-container": "#f0eded",
+                    "on-tertiary-container": "#e6c584",
+                    "surface-container-low": "#f6f3f2",
+                    "secondary-container": "#e8ded1",
+                    "primary": "#523826",
+                    "primary-fixed-dim": "#e5bfa6",
+                    "on-surface": "#1b1c1c",
+                    "outline": "#81756d",
+                    "primary-fixed": "#ffdcc5",
+                    "tertiary": "#4f3a04",
+                    "surface": "#fcf9f8",
+                    "on-secondary-fixed": "#1f1b13",
+                    "surface-dim": "#dcd9d9",
+                    "on-surface-variant": "#4f453e",
+                    "surface-bright": "#fcf9f8",
+                    "on-tertiary-fixed-variant": "#5a430e",
+                    "tertiary-fixed-dim": "#e3c281",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#ebe1d4",
+                    "on-secondary-fixed-variant": "#4c463c",
+                    "primary-container": "#6b4f3b",
+                    "on-background": "#1b1c1c",
+                    "on-error": "#ffffff",
+                    "inverse-primary": "#e5bfa6",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#261a00",
+                    "on-primary-container": "#e9c2a9",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#d3c4bb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1440px",
+                    "margin-desktop": "80px",
+                    "gutter": "24px",
+                    "section-gap": "120px",
+                    "unit": "8px",
+                    "margin-mobile": "20px"
+            },
+            "fontFamily": {
+                    "label-caps": ["Inter"],
+                    "body-md": ["Inter"],
+                    "display-lg": ["Playfair Display"],
+                    "body-lg": ["Inter"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "30px", "fontWeight": "400"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "headline-lg": ["40px", {"lineHeight": "48px", "fontWeight": "600"}],
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .zoom-container:hover img {
+            transform: scale(1.1);
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            background-color: rgba(255, 255, 255, 0.8);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .text-shadow-subtle {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-primary">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 glass-nav shadow-[0_20px_40px_rgba(107,79,59,0.05)] transition-all duration-300">
+<div class="flex justify-between items-center h-20 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<span class="font-display-lg text-headline-md text-primary tracking-tight">LUXE INTERIORS</span>
+<div class="hidden md:flex items-center space-x-12">
+<a class="font-body-md text-body-md tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Beranda</a>
+<a class="font-body-md text-body-md tracking-widest text-primary border-b-2 border-tertiary pb-1" href="#">Produk</a>
+<a class="font-body-md text-body-md tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Tentang</a>
+<a class="font-body-md text-body-md tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Galeri</a>
+<a class="font-body-md text-body-md tracking-widest text-on-surface-variant hover:text-primary transition-all duration-300" href="#">Kontak</a>
+</div>
+<div class="flex items-center space-x-6">
+<button class="hover:opacity-80 transition-all duration-300 active:scale-95">
+<span class="material-symbols-outlined text-primary">chat</span>
+</button>
+<button class="md:hidden">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-section-gap">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<!-- Breadcrumbs -->
+<nav aria-label="Breadcrumb" class="flex mb-12">
+<ol class="flex items-center space-x-4">
+<li><a class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest" href="#">Koleksi</a></li>
+<li class="flex items-center">
+<span class="material-symbols-outlined text-[12px] text-outline mx-2">chevron_right</span>
+<a class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest" href="#">Kursi Santai</a>
+</li>
+<li class="flex items-center">
+<span class="material-symbols-outlined text-[12px] text-outline mx-2">chevron_right</span>
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-widest">Aurelius</span>
+</li>
+</ol>
+</nav>
+<!-- Product Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Gallery Section -->
+<div class="lg:col-span-7 space-y-6">
+<div class="relative group overflow-hidden rounded-xl bg-surface-container-low cursor-zoom-in zoom-container">
+<img class="w-full aspect-[4/5] object-cover transition-transform duration-700 ease-out" data-alt="A cinematic, high-resolution architectural shot of the Aurelius Lounge Chair, showcasing its exquisite solid walnut frame and rich Sand-colored Italian Bouclé upholstery. The chair is positioned in a sun-drenched, minimalist loft with floor-to-ceiling windows, creating soft ambient lighting and long, elegant shadows. The visual style is premium editorial, emphasizing the tactile texture of the fabric and the warm, deep grains of the wood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsGHipXoWLVMaBkIrMF_JCUIr6YRC2gpotdN3WUHaXqe8GB-xP8ekf979YPNbIsgDq9Y5EDwmQF_jkp4iQOtprWXWiSVIMxt5OiRrtBHRwU-fZmHJElXOQcYVucUJKfYVTeUf53L3rhkvg1puuiXWEfBXd0D1eWHL-0OKygd3QJK0_OrJuJcM1Cdg0YipQHcCRYxpGloV3dCMXyDnunO7EPB-bTpci48eQXvNNy207jciHc_sJUhzR"/>
+<div class="absolute top-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-white/20 backdrop-blur-md p-3 rounded-full">
+<span class="material-symbols-outlined text-white">zoom_in</span>
+</div>
+</div>
+<div class="grid grid-cols-4 gap-4">
+<div class="rounded-lg overflow-hidden cursor-pointer hover:opacity-80 transition-opacity">
+<img class="w-full aspect-square object-cover" data-alt="A detailed macro close-up of the Italian Bouclé upholstery on the Aurelius chair, showing the intricate woven texture and soft sand-colored fibers. The lighting is directional and warm, highlighting the high-quality craftsmanship and premium tactile feel of the material in an elevated minimalist style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeGhVOmnvFyxVIsCibXBi5aQP5ovhKId4kjGUAl-wEA3XToTl88mYTrE28jG97i0ptJ2mhfMLRN4rEEDoWfyUsOUd3cI6d0Oqr4C05gr6LBLWGCUXKfSRZ7Z18nYXeJk6l_i_GCukubfzzTAF9YRvB5uDqkJRay_KmKaxwf89pKW-fWzb7kuQj-MmANu7rjY17E5p_WZLgfWZp-GyYSOsZYI38fEWgAOt_o1gM8XqKQJ1vWELHLph6"/>
+</div>
+<div class="rounded-lg overflow-hidden cursor-pointer hover:opacity-80 transition-opacity">
+<img class="w-full aspect-square object-cover" data-alt="A side profile view of the Aurelius Lounge Chair, focusing on the seamless joinery of the solid walnut frame and the elegant curvature of the backrest. The background is a soft beige tone, maintaining the quiet luxury aesthetic and emphasizing the chair's sculptural silhouette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs1NiQpuNh9J629tJ-TnCbWi0EV1oTzRP4Vxmx3Ds_WmDyZovjYz6n52OkEzrYPhwFkgerBcCqJtecmqXGoc_uMtp0wqGTlQifNOr1SZVuxnGh05zmwZCQaGQlDh6qcErZ8onDj6ZPBHt2J7M-1SFXvEm0yySnN55LkrNkITSNBJddQYM2rQjpZ-get-tvJVpcl9zN1NccVSSR_porNdK7SixJ3cFK3G7OjNtVK4-V_Dlf9jjybaRX"/>
+</div>
+<div class="rounded-lg overflow-hidden cursor-pointer hover:opacity-80 transition-opacity">
+<img class="w-full aspect-square object-cover" data-alt="The Aurelius Lounge Chair styled in a luxury residential setting next to a minimalist side table and a stack of art books. The room features soft, diffused lighting and a high-end editorial feel with a focus on warm wood tones and sophisticated textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp9tH6IZ_HFN3-67rLxCzQ_Rp7h_7j2qIAKUOylnlVoAtK7DtIvvBUS3Bauu2sqCQiyw9x-lbg6kEngEuOsVKBOoXHtaqtSPWWFxTG0b_rYspwlr2INYXJhVt-qmFSk-ETYkHVEEA7uFHXAzNRdQV3gBANu-f5QosMGbEXqYdBhyYhqMSC_M4W0gNZVDS1nl0F_hGmjyCobx7rYalFge9GcxvgDMyWdForDy2ymuCE19_Ok7Hb2oA1"/>
+</div>
+<div class="rounded-lg overflow-hidden cursor-pointer relative group">
+<img class="w-full aspect-square object-cover" data-alt="An abstract artistic shot of the Aurelius Chair's legs and frame against a clean white background, showcasing the precision of the solid walnut craftsmanship. The style is hyper-minimalist and extremely polished, evoking a sense of bespoke quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkfe-6oR6GJtrmVlDzpgu7VrwnUrM1l8WyMwduMWAIB5lr9Nz1dEfUCMZ9cbmvW2igbodVQNAWezRz608iFBlViYIZ9Y1_3wE9sgN0e8bHGKjqU58G1146YfAs01pXoXZvNDisQxy1G4uj-f9JgLY0XFaBuoBgIPNGl7fsOy-xX9Q60vfKo4tkJ0ZXjlQ3Mmv5n-LeJQjRsvP2auBE5dHeIF0CNWGl5t1XNSeo8e1IAlpVSFaQZv_D"/>
+<div class="absolute inset-0 bg-black/40 flex items-center justify-center text-white font-label-caps text-label-caps">
+                            +3 FOTO
+                        </div>
+</div>
+</div>
+</div>
+<!-- Product Details Section -->
+<div class="lg:col-span-5 lg:sticky lg:top-32 space-y-10">
+<div class="space-y-4">
+<p class="font-label-caps text-label-caps text-tertiary tracking-[0.2em] uppercase">Seri Heritage</p>
+<h1 class="font-display-lg text-display-lg text-primary leading-tight">Kursi Santai Aurelius</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
+                        Mahakarya keseimbangan dan keanggunan. Kursi Santai Aurelius memadukan kekokohan struktur kayu walnut solid dengan kenyamanan bahan bouclé Italia premium yang selembut awan.
+                    </p>
+</div>
+<!-- Color Selector -->
+<div class="space-y-4">
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-widest">Pilih Finishing</span>
+<div class="flex space-x-4">
+<button class="w-12 h-12 rounded-full border-2 border-primary p-1 transition-all duration-300">
+<span class="block w-full h-full rounded-full bg-[#E5E0D8]"></span>
+</button>
+<button class="w-12 h-12 rounded-full border border-outline-variant p-1 hover:border-primary transition-all duration-300">
+<span class="block w-full h-full rounded-full bg-[#707477]"></span>
+</button>
+<button class="w-12 h-12 rounded-full border border-outline-variant p-1 hover:border-primary transition-all duration-300">
+<span class="block w-full h-full rounded-full bg-[#8B5E3C]"></span>
+</button>
+</div>
+<p class="text-sm text-on-surface-variant italic">Terpilih: Sand Italian Bouclé</p>
+</div>
+<!-- Specs Bento -->
+<div class="grid grid-cols-2 gap-4">
+<div class="p-6 bg-surface-container-low rounded-xl flex flex-col items-center text-center space-y-3">
+<span class="material-symbols-outlined text-primary text-3xl">forest</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest">Rangka</span>
+<span class="font-body-md font-semibold text-primary">Solid Walnut</span>
+</div>
+<div class="p-6 bg-surface-container-low rounded-xl flex flex-col items-center text-center space-y-3">
+<span class="material-symbols-outlined text-primary text-3xl">texture</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest">Bahan</span>
+<span class="font-body-md font-semibold text-primary">Bouclé Italia</span>
+</div>
+<div class="p-6 bg-surface-container-low rounded-xl flex flex-col items-center text-center space-y-3">
+<span class="material-symbols-outlined text-primary text-3xl">schedule</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest">Produksi</span>
+<span class="font-body-md font-semibold text-primary">6-8 Minggu</span>
+</div>
+<div class="p-6 bg-surface-container-low rounded-xl flex flex-col items-center text-center space-y-3">
+<span class="material-symbols-outlined text-primary text-3xl">verified</span>
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest">Garansi</span>
+<span class="font-body-md font-semibold text-primary">Seumur Hidup</span>
+</div>
+</div>
+<!-- Accordion Details -->
+<div class="border-t border-outline-variant pt-4 space-y-4">
+<details class="group">
+<summary class="flex justify-between items-center cursor-pointer list-none py-4">
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-widest">Dimensi</span>
+<span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+<div class="pb-6 text-on-surface-variant space-y-2">
+<p>Tinggi: 82cm / 32.3"</p>
+<p>Lebar: 78cm / 30.7"</p>
+<p>Kedalaman: 85cm / 33.5"</p>
+<p>Tinggi Dudukan: 42cm / 16.5"</p>
+</div>
+</details>
+<details class="group border-t border-outline-variant">
+<summary class="flex justify-between items-center cursor-pointer list-none py-4">
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-widest">Material &amp; Perawatan</span>
+<span class="material-symbols-outlined transition-transform duration-300 group-open:rotate-180">expand_more</span>
+</summary>
+<div class="pb-6 text-on-surface-variant">
+<p>Solid Walnut bersertifikat FSC dengan finishing minyak alami matte nol-VOC. Upholstery bouclé terbuat dari campuran wol alami 100%. Direkomendasikan pembersihan profesional.</p>
+</div>
+</details>
+</div>
+<!-- CTA Section -->
+<div class="pt-6 space-y-4">
+<button class="w-full bg-primary text-white py-6 rounded-lg font-label-caps text-label-caps uppercase tracking-[0.2em] hover:bg-tertiary transition-all duration-300 flex items-center justify-center group shadow-xl">
+<span class="material-symbols-outlined mr-3 transition-transform group-hover:translate-x-1">chat</span>
+                        Tanya via WhatsApp
+                    </button>
+<div class="flex items-center justify-center space-x-6">
+<div class="flex items-center space-y-1">
+<span class="material-symbols-outlined text-tertiary-fixed-dim mr-2">local_shipping</span>
+<span class="text-[12px] text-on-surface-variant">Pengiriman Global White-Glove</span>
+</div>
+<div class="flex items-center space-y-1">
+<span class="material-symbols-outlined text-tertiary-fixed-dim mr-2">lock</span>
+<span class="text-[12px] text-on-surface-variant">Inkuiri Aman</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Related Products Section -->
+<section class="mt-section-gap">
+<div class="flex justify-between items-end mb-12">
+<div class="space-y-4">
+<span class="font-label-caps text-label-caps text-primary uppercase tracking-widest">Lengkapi Tampilan</span>
+<h2 class="font-display-lg text-headline-lg text-primary">Karya Artisan Terkait</h2>
+</div>
+<a class="hidden md:flex items-center text-primary font-label-caps text-label-caps uppercase tracking-widest hover:opacity-70 transition-opacity" href="#">
+                    Lihat Koleksi <span class="material-symbols-outlined ml-2">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Related Item 1 -->
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl bg-surface-container mb-6 aspect-[3/4]">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A minimalist solid walnut side table with a unique three-leg design, perfectly complementing the Aurelius chair's aesthetic. High-key studio lighting highlights the natural wood grain and precision joinery in a premium editorial style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJ0x-VekFMT_FAjyRAk_82YuW1TnQUy2aRNr10V2hJG7-ejVkVhB_3pJaSZSLl7RS85XjwkDyEAMszFKWXNEPPH6rqdulk7W9FC44fIPAVr7CVsunGkApKL_NcpHz0w8o88YpwswfwlLbYgUs_u9W3I5sYkZSzXfVfiRsnButNjlshfLE99iLBXVkIwqjQCQDQOFJkA3gJlxy5yH7oCiDwnDLsVWqbpdy1qaa10g9Hd7OIICSiXORo"/>
+<button class="absolute bottom-6 right-6 bg-white/80 backdrop-blur-md w-12 h-12 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="material-symbols-outlined text-primary">add</span>
+</button>
+</div>
+<div class="space-y-1">
+<h3 class="font-headline-md text-[20px] text-primary">Meja Samping Lyra</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Walnut &amp; Marmer</p>
+</div>
+</div>
+<!-- Related Item 2 -->
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl bg-surface-container mb-6 aspect-[3/4]">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A hand-knotted oversized area rug with a subtle cream and beige organic pattern, adding soft texture to a modern living space. The photography is clean and architectural, emphasizing the luxurious depth of the pile and natural materials." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA51FdPa-cJ_2v9vq-4CdezUFQeKlKnbEAqZh7DBTlgEf6O5Zss2Aejw_ME-kL0o9zAHHB89Qhb80XNwvMOW3aD3saJFYtmuprm5hI0g77M3M5ZeuDiZfYE_vObK1tVl4avG9CzMvCjTx7AO-b1CDMTiw23lIPjMSBvNgvZ-tXHyVxSQJeQqZG0AFxhKYTA4Oxb9AcUSympAcnlTEO3_RPBCJxX8JepSkbrz4ui0zFRFphYQaNoKNMi"/>
+<button class="absolute bottom-6 right-6 bg-white/80 backdrop-blur-md w-12 h-12 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="material-symbols-outlined text-primary">add</span>
+</button>
+</div>
+<div class="space-y-1">
+<h3 class="font-headline-md text-[20px] text-primary">Karpet Wol Nebula</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Krem Organik</p>
+</div>
+</div>
+<!-- Related Item 3 -->
+<div class="group cursor-pointer">
+<div class="relative overflow-hidden rounded-xl bg-surface-container mb-6 aspect-[3/4]">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A sculptural floor lamp with a brushed brass base and a minimalist white linen shade. The lighting is soft and moody, casting elegant shadows that accentuate the lamp's slender form and premium materials." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4bEeKCAICg5Qj2J_rybPwEeocPVJPN8W9ZCfVvtsSCRtHprcIliYoa5O-cWU3jmllcyxPhryDeKIgw0V252JiEwNxUAs5CjzkFnqUGisFDWxLlN0bwtO_bdwvnWxn0_PQbYdDBTtnRL64PZxd3yjgoe2UHcYYYyHMPnbu-tBU5wDvyeVAiwZeb2bDKZqelfa6qcqi_2EaW_xBfx-NYQRBuYmq1Ogzv8G34FbA_lqgf_kKSnaDD8OY"/>
+<button class="absolute bottom-6 right-6 bg-white/80 backdrop-blur-md w-12 h-12 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="material-symbols-outlined text-primary">add</span>
+</button>
+</div>
+<div class="space-y-1">
+<h3 class="font-headline-md text-[20px] text-primary">Lampu Lantai Eos</h3>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Kuningan &amp; Linen</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer Section -->
+<footer class="bg-surface-container-low border-t border-outline-variant w-full py-section-gap px-margin-mobile md:px-margin-desktop">
+<div class="max-w-container-max mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-20">
+<div class="space-y-8">
+<span class="font-display-lg text-headline-lg text-primary">LUXE</span>
+<p class="font-body-md text-on-secondary-fixed-variant leading-relaxed">
+                    Furnitur pesanan khusus yang dibuat untuk bertahan antargenerasi. Kami percaya pada perpaduan desain abadi dan keahlian yang etis.
+                </p>
+<div class="flex space-x-4">
+<a class="text-on-secondary-fixed-variant hover:text-tertiary transition-colors" href="#">Instagram</a>
+<a class="text-on-secondary-fixed-variant hover:text-tertiary transition-colors" href="#">TikTok</a>
+</div>
+</div>
+<div class="space-y-6">
+<h4 class="font-label-caps text-label-caps text-primary uppercase tracking-widest">Kisah Brand</h4>
+<ul class="space-y-4">
+<li><a class="text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Etos Kami</a></li>
+<li><a class="text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Keahlian</a></li>
+<li><a class="text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Keberlanjutan</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h4 class="font-label-caps text-label-caps text-primary uppercase tracking-widest">Tautan Cepat</h4>
+<ul class="space-y-4">
+<li><a class="text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Pengiriman &amp; Pengembalian</a></li>
+<li><a class="text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Panduan Perawatan</a></li>
+<li><a class="text-on-secondary-fixed-variant hover:text-primary transition-colors" href="#">Hubungi Dukungan</a></li>
+</ul>
+</div>
+<div class="space-y-6">
+<h4 class="font-label-caps text-label-caps text-primary uppercase tracking-widest">Atelier</h4>
+<div class="text-on-secondary-fixed-variant space-y-4">
+<p>Distrik Desain 1280<br/>Milan, Italia 20121</p>
+<p>Sen - Sab: 10:00 - 19:00</p>
+</div>
+</div>
+</div>
+<div class="pt-8 border-t border-outline-variant flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+<p class="font-body-md text-body-md text-on-secondary-fixed-variant">© 2024 Luxe Interiors. Keahlian Pesanan Khusus.</p>
+<div class="flex space-x-8 text-[12px] uppercase tracking-widest text-on-secondary-fixed-variant">
+<a class="hover:text-primary" href="#">Kebijakan Privasi</a>
+<a class="hover:text-primary" href="#">Syarat Layanan</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    // Micro-interactions
+    document.addEventListener('DOMContentLoaded', () => {
+        const nav = document.querySelector('nav');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 50) {
+                nav.classList.add('py-2');
+                nav.classList.remove('h-20');
+                nav.classList.add('h-16');
+            } else {
+                nav.classList.remove('py-2');
+                nav.classList.add('h-20');
+                nav.classList.remove('h-16');
+            }
+            lastScroll = currentScroll;
+        });
+
+        // Color Selector Interaction
+        const colorButtons = document.querySelectorAll('.color-selector button');
+        colorButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                colorButtons.forEach(b => b.classList.remove('border-primary'));
+                btn.classList.add('border-primary');
+            });
+        });
+    });
+</script>
+</body></html>
