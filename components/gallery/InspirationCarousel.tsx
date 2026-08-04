@@ -245,7 +245,7 @@ export default function InspirationCarousel({ cards }: InspirationCarouselProps)
   return (
     <div className="flex flex-col items-center w-full relative z-20">
       <div className="flex items-center justify-center w-full max-w-[100rem] overflow-visible">
-        <div ref={containerRef} className="relative flex justify-center items-center w-full h-[400px] md:h-[500px] lg:h-[600px] overflow-visible">
+        <div ref={containerRef} className="relative flex justify-center items-center w-full h-[350px] md:h-[450px] lg:h-[500px] overflow-visible">
           {cards.map((card, index) => {
             return (
               <div 
@@ -278,7 +278,7 @@ export default function InspirationCarousel({ cards }: InspirationCarouselProps)
       </div>
 
       {needsPagination && (
-        <div className="flex items-center justify-center gap-6 mt-12 z-30">
+        <div className="flex items-center justify-center gap-6 mt-4 md:mt-8 z-30">
           <button 
             className="relative flex items-center justify-center w-12 h-12 rounded-full border border-outline-variant bg-white/50 backdrop-blur-md text-primary-stitch shadow-sm hover:bg-white hover:text-tertiary hover:border-tertiary/50 transition-all duration-300 active:scale-95 cursor-pointer"
             onClick={() => cycle("left")} 
