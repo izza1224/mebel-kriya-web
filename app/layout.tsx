@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
-import { AnimatedNavFramer } from "@/components/ui/navigation-menu";
-import Footer from "@/components/shared/Footer";
-import FloatingWhatsApp from "@/components/shared/FloatingWhatsApp";
+
+import { SiteInfoProvider } from "@/components/providers/SiteInfoContext";
+import { AuthProvider } from "@/components/providers/AuthProvider";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -34,10 +34,11 @@ export default function RootLayout({
       className={`${inter.variable} ${playfair.variable} scroll-smooth antialiased`}
     >
       <body className="bg-background-stitch text-on-background font-body-md overflow-x-hidden min-h-screen flex flex-col">
-        <AnimatedNavFramer />
-        {children}
-        <Footer />
-        <FloatingWhatsApp />
+        <AuthProvider>
+          <SiteInfoProvider>
+            {children}
+          </SiteInfoProvider>
+        </AuthProvider>
       </body>
     </html>
   );

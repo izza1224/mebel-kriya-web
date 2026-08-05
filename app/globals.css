@@ -252,3 +252,9 @@
     scrollbar-width: none;
   }
 }
+
+/* Admin Dashboard Specifics */
+body.admin-mode footer,
+body.admin-mode a.group[href^="https://wa.me/"] {
+  display: none !important;
+}

@@ -40,7 +40,7 @@ function getSlotConfig(totalCards: number, slot: number, maxVisible: number) {
     scale: 1.0 - 0.15 * absDistance * absDistance,
     x: distance * 35, // Adjusted for 16:9 width
     y: absDistance * absDistance * 4.0, // Reduced vertical drop
-    zIndex: 10 - Math.abs(slot - center),
+    zIndex: Math.round(10 - Math.abs(slot - center)),
   };
 }
 
@@ -67,14 +67,21 @@ export default function InspirationCarousel({ cards }: InspirationCarouselProps)
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  const needsPagination = totalCards > maxVisible;
+  const needsPagination = totalCards >= 3;
   const halfVisible = maxVisible >> 1;
   const [centerIndex, setCenterIndex] = useState(totalCards >> 1);
 
   const getVisibleMap = useCallback((center: number, currentMax: number) => {
     const map = new Map<number, number>();
     if (totalCards <= currentMax) {
-      cards.forEach((_, i) => map.set(i, i));
+      const currentCenter = currentMax >> 1;
+      const startSlot = currentCenter - (totalCards - 1) / 2;
+      for (let i = 0; i < totalCards; i++) {
+        const midI = Math.floor((totalCards - 1) / 2);
+        const offset = i - midI;
+        const cardIndex = (center + offset + totalCards) % totalCards;
+        map.set(cardIndex, startSlot + i);
+      }
       return map;
     }
     const half = currentMax >> 1;

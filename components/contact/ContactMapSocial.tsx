@@ -2,8 +2,13 @@
 
 import { motion } from "framer-motion";
 import { MapPin, Play } from "lucide-react";
+import { useSiteInfo } from "@/components/providers/SiteInfoContext";
 
 export default function ContactMapSocial() {
+  const { siteInfo, loading } = useSiteInfo();
+  
+  const mapEmbedUrl = siteInfo?.googleMapsEmbed || "https://maps.google.com/maps?q=Jepara&t=&z=16&ie=UTF8&iwloc=&output=embed";
+  const mapLink = siteInfo?.googleMapsLink || "https://maps.app.goo.gl/xmSNxAKdeGPjKzaMA";
   return (
     <section className="bg-surface-container-low py-section-gap">
       <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
@@ -15,11 +20,11 @@ export default function ContactMapSocial() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="lg:col-span-8 h-[500px] rounded-xl overflow-hidden shadow-sm relative grayscale hover:grayscale-0 transition-all duration-700 group"
+            className="lg:col-span-8 h-[500px] rounded-xl overflow-hidden shadow-sm relative transition-all duration-700 group"
           >
-            <div className="absolute inset-0 grayscale hover:grayscale-0 transition-all duration-700">
+            <div className="absolute inset-0 transition-all duration-700">
               <iframe 
-                src="https://maps.google.com/maps?q=Jepara&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                src={mapEmbedUrl}
                 width="100%" 
                 height="100%" 
                 style={{ border: 0 }} 
@@ -30,7 +35,7 @@ export default function ContactMapSocial() {
               ></iframe>
             </div>
             <a 
-              href="https://maps.app.goo.gl/xmSNxAKdeGPjKzaMA" 
+              href={mapLink} 
               target="_blank" 
               rel="noopener noreferrer"
               className="absolute bottom-6 left-6 bg-white/80 backdrop-blur-md border border-white/20 p-4 rounded-lg flex items-center gap-4 shadow-lg cursor-pointer hover:bg-white transition-colors duration-300"

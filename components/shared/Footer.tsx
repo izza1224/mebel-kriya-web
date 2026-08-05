@@ -10,6 +10,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import { FooterBackgroundGradient, TextHoverEffect } from "@/components/ui/hover-footer";
+import { useSiteInfo } from "@/components/providers/SiteInfoContext";
 
 // Custom TikTok Icon using SVG since Lucide doesn't have it natively in older versions
 const TikTokIcon = (props: React.ComponentProps<"svg">) => (
@@ -49,6 +50,27 @@ const InstagramIcon = (props: React.ComponentProps<"svg">) => (
 );
 
 export default function Footer() {
+  const { siteInfo, loading } = useSiteInfo();
+
+  const getSocialHandle = (urlOrHandle: string, defaultName: string) => {
+    if (!urlOrHandle) return defaultName;
+    try {
+      const urlObj = new URL(urlOrHandle);
+      const parts = urlObj.pathname.split('/').filter(Boolean);
+      if (parts.length > 0) return parts[0].startsWith('@') ? parts[0] : `@${parts[0]}`;
+    } catch {
+      return urlOrHandle.startsWith('@') ? urlOrHandle : `@${urlOrHandle}`;
+    }
+    return defaultName;
+  };
+
+  const getSocialUrl = (platform: 'instagram' | 'tiktok', urlOrHandle: string) => {
+    if (!urlOrHandle) return '#';
+    if (urlOrHandle.startsWith('http')) return urlOrHandle;
+    const handle = urlOrHandle.replace('@', '');
+    return platform === 'instagram' ? `https://instagram.com/${handle}` : `https://tiktok.com/@${handle}`;
+  };
+
   const footerLinks = [
     { label: "Beranda", href: "/" },
     { label: "Produk", href: "/produk" },
@@ -102,13 +124,28 @@ export default function Footer() {
               <li className="flex items-start space-x-3">
                 <Clock size={18} className="text-tertiary shrink-0 mt-0.5" />
                 <div className="flex flex-col space-y-1">
-                  <span>Senin: 09:00 - 18:00</span>
-                  <span>Selasa: 09:00 - 18:00</span>
-                  <span>Rabu: 09:00 - 18:00</span>
-                  <span>Kamis: 09:00 - 18:00</span>
-                  <span>Jumat: 09:00 - 18:00</span>
-                  <span>Sabtu: 09:00 - 18:00</span>
-                  <span>Minggu: Tutup</span>
+                  {loading ? (
+                    <div className="flex flex-col space-y-2">
+                      <div className="w-40 h-4 bg-outline-variant/20 animate-pulse rounded"></div>
+                      <div className="w-32 h-4 bg-outline-variant/20 animate-pulse rounded"></div>
+                      <div className="w-24 h-4 bg-outline-variant/20 animate-pulse rounded"></div>
+                    </div>
+                  ) : siteInfo?.operationalHours ? (
+                    <>
+                      <span>Senin: {siteInfo.operationalHours.senin || '-'}</span>
+                      <span>Selasa: {siteInfo.operationalHours.selasa || '-'}</span>
+                      <span>Rabu: {siteInfo.operationalHours.rabu || '-'}</span>
+                      <span>Kamis: {siteInfo.operationalHours.kamis || '-'}</span>
+                      <span>Jumat: {siteInfo.operationalHours.jumat || '-'}</span>
+                      <span>Sabtu: {siteInfo.operationalHours.sabtu || '-'}</span>
+                      <span>Minggu: {siteInfo.operationalHours.minggu || '-'}</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Senin - Sabtu: 09:00 - 18:00</span>
+                      <span>Minggu: Tutup</span>
+                    </>
+                  )}
                 </div>
               </li>
             </ul>
@@ -120,38 +157,75 @@ export default function Footer() {
               Kontak
             </h4>
             <ul className="space-y-4">
-              <li>
-                <a href="https://wa.me/6289525853690?text=Halo%20Mebel%20Kriya%2C%20saya%20ingin%20berkonsultasi%20mengenai%20pembuatan%20furniture%20interior.%20Bisa%20dibantu%3F" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-3 text-on-secondary-fixed-variant font-body-md hover:text-tertiary transition-colors group">
-                  <div className="w-8 h-8 rounded-full bg-primary-stitch/5 flex items-center justify-center group-hover:bg-primary-stitch/10 transition-colors">
-                    <Phone size={16} className="text-tertiary" />
-                  </div>
-                  <span>Konsultasi WhatsApp</span>
-                </a>
-              </li>
-              <li>
-                <a href="mailto:hello@mebelkriya.com" className="flex items-center space-x-3 text-on-secondary-fixed-variant font-body-md hover:text-tertiary transition-colors group">
-                  <div className="w-8 h-8 rounded-full bg-primary-stitch/5 flex items-center justify-center group-hover:bg-primary-stitch/10 transition-colors">
-                    <Mail size={16} className="text-tertiary" />
-                  </div>
-                  <span>hello@mebelkriya.com</span>
-                </a>
-              </li>
-              <li>
-                <a href="#" className="flex items-center space-x-3 text-on-secondary-fixed-variant font-body-md hover:text-tertiary transition-colors group">
-                  <div className="w-8 h-8 rounded-full bg-primary-stitch/5 flex items-center justify-center group-hover:bg-primary-stitch/10 transition-colors">
-                    <InstagramIcon className="w-4 h-4 text-tertiary" />
-                  </div>
-                  <span>Instagram</span>
-                </a>
-              </li>
-              <li>
-                <a href="#" className="flex items-center space-x-3 text-on-secondary-fixed-variant font-body-md hover:text-tertiary transition-colors group">
-                  <div className="w-8 h-8 rounded-full bg-primary-stitch/5 flex items-center justify-center group-hover:bg-primary-stitch/10 transition-colors">
-                    <TikTokIcon className="w-4 h-4 text-tertiary" />
-                  </div>
-                  <span>TikTok</span>
-                </a>
-              </li>
+              {loading ? (
+                <>
+                  <li className="flex items-center space-x-3"><div className="w-8 h-8 rounded-full bg-outline-variant/20 animate-pulse"></div><div className="w-32 h-4 bg-outline-variant/20 animate-pulse rounded"></div></li>
+                  <li className="flex items-center space-x-3"><div className="w-8 h-8 rounded-full bg-outline-variant/20 animate-pulse"></div><div className="w-32 h-4 bg-outline-variant/20 animate-pulse rounded"></div></li>
+                </>
+              ) : (
+                <>
+                  {siteInfo?.whatsapp && (
+                    <li>
+                      <a href={`https://wa.me/${siteInfo.whatsapp.replace(/\D/g, '')}?text=Halo%20Mebel%20Kriya`} target="_blank" rel="noopener noreferrer" className="flex items-center space-x-3 text-on-secondary-fixed-variant font-body-md hover:text-tertiary transition-colors group">
+                        <div className="w-8 h-8 rounded-full bg-primary-stitch/5 flex items-center justify-center group-hover:bg-primary-stitch/10 transition-colors">
+                          <Phone size={16} className="text-tertiary" />
+                        </div>
+                        <span>Konsultasi WhatsApp</span>
+                      </a>
+                    </li>
+                  )}
+                  {siteInfo?.email && (
+                    <li>
+                      <a href={`mailto:${siteInfo.email}`} className="flex items-center space-x-3 text-on-secondary-fixed-variant font-body-md hover:text-tertiary transition-colors group">
+                        <div className="w-8 h-8 rounded-full bg-primary-stitch/5 flex items-center justify-center group-hover:bg-primary-stitch/10 transition-colors">
+                          <Mail size={16} className="text-tertiary" />
+                        </div>
+                        <span>{siteInfo.email}</span>
+                      </a>
+                    </li>
+                  )}
+                  {(!siteInfo || (!siteInfo.whatsapp && !siteInfo.email)) && (
+                    <>
+                      <li>
+                        <a href="https://wa.me/6289525853690?text=Halo%20Mebel%20Kriya" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-3 text-on-secondary-fixed-variant font-body-md hover:text-tertiary transition-colors group">
+                          <div className="w-8 h-8 rounded-full bg-primary-stitch/5 flex items-center justify-center group-hover:bg-primary-stitch/10 transition-colors">
+                            <Phone size={16} className="text-tertiary" />
+                          </div>
+                          <span>Konsultasi WhatsApp</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="mailto:hello@mebelkriya.com" className="flex items-center space-x-3 text-on-secondary-fixed-variant font-body-md hover:text-tertiary transition-colors group">
+                          <div className="w-8 h-8 rounded-full bg-primary-stitch/5 flex items-center justify-center group-hover:bg-primary-stitch/10 transition-colors">
+                            <Mail size={16} className="text-tertiary" />
+                          </div>
+                          <span>hello@mebelkriya.com</span>
+                        </a>
+                      </li>
+                    </>
+                  )}
+                  {siteInfo?.instagram && (
+                    <li>
+                      <a href={getSocialUrl('instagram', siteInfo.instagram)} target="_blank" rel="noopener noreferrer" className="flex items-center space-x-3 text-on-secondary-fixed-variant font-body-md hover:text-tertiary transition-colors group">
+                        <div className="w-8 h-8 rounded-full bg-primary-stitch/5 flex items-center justify-center group-hover:bg-primary-stitch/10 transition-colors">
+                          <InstagramIcon className="w-4 h-4 text-tertiary" />
+                        </div>
+                        <span>{getSocialHandle(siteInfo.instagram, 'Instagram')}</span>
+                      </a>
+                    </li>
+                  )}
+                  {siteInfo?.tiktok && (
+                    <li>
+                      <a href={getSocialUrl('tiktok', siteInfo.tiktok)} target="_blank" rel="noopener noreferrer" className="flex items-center space-x-3 text-on-secondary-fixed-variant font-body-md hover:text-tertiary transition-colors group">
+                        <div className="w-8 h-8 rounded-full bg-primary-stitch/5 flex items-center justify-center group-hover:bg-primary-stitch/10 transition-colors">
+                          <TikTokIcon className="w-4 h-4 text-tertiary" />
+                        </div>
+                        <span>{getSocialHandle(siteInfo.tiktok, 'TikTok')}</span>
+                      </a>
+                    </li>
+                  )}
+                </>
+              )}
             </ul>
           </div>
         </div>

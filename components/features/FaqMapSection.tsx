@@ -1,7 +1,14 @@
+"use client";
+
 import { ChevronDown, Map, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { useSiteInfo } from "@/components/providers/SiteInfoContext";
 
 export default function FaqMapSection() {
+  const { siteInfo } = useSiteInfo();
+  
+  const mapEmbedUrl = siteInfo?.googleMapsEmbed || "https://maps.google.com/maps?q=Jepara&t=&z=16&ie=UTF8&iwloc=&output=embed";
+  const mapLink = siteInfo?.googleMapsLink || "https://maps.app.goo.gl/xmSNxAKdeGPjKzaMA";
   return (
     <section className="py-section-gap">
       <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto grid md:grid-cols-2 gap-24">
@@ -44,9 +51,9 @@ export default function FaqMapSection() {
           </div>
         </div>
         <div className="relative h-[400px] md:h-full min-h-[400px] rounded-xl overflow-hidden shadow-xl">
-          <div className="absolute inset-0 grayscale contrast-125 opacity-80 overflow-hidden">
+          <div className="absolute inset-0 overflow-hidden">
             <iframe 
-              src="https://maps.google.com/maps?q=Jepara&t=&z=16&ie=UTF8&iwloc=&output=embed"
+              src={mapEmbedUrl}
               width="100%" 
               height="100%" 
               style={{ border: 0 }} 
@@ -65,7 +72,7 @@ export default function FaqMapSection() {
             </p>
             <a
               className="text-primary-stitch font-label-caps text-[10px] tracking-widest flex items-center gap-2 hover:underline"
-              href="https://maps.app.goo.gl/xmSNxAKdeGPjKzaMA"
+              href={mapLink}
               target="_blank"
               rel="noopener noreferrer"
             >

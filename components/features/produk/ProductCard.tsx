@@ -24,7 +24,8 @@ export default function ProductCard({ product }: { product: ProductProps }) {
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.7, ease: "easeOut" }}
     >
-      <Link href={"/produk/" + product.id} className="flex flex-col flex-grow">
+      <div className="flex flex-col flex-grow">
+        <Link href={"/produk/" + product.id} className="flex flex-col flex-grow">
         <div className="relative aspect-[4/5] overflow-hidden rounded-xl mb-6 bg-surface-container-low transition-all duration-500 hover:shadow-[0_20px_40px_rgba(107,79,59,0.08)]">
           <Image 
             src={product.imageUrl} 
@@ -53,29 +54,30 @@ export default function ProductCard({ product }: { product: ProductProps }) {
           )}
         </div>
         
-        <div className="flex flex-col flex-grow">
-          <div className="flex justify-between items-start mb-2">
-            <h3 className="font-display-lg text-3xl leading-tight group-hover:text-primary-stitch transition-colors">
-              {product.name}
-            </h3>
+          <div className="flex flex-col">
+            <div className="flex justify-between items-start mb-2">
+              <h3 className="font-display-lg text-3xl leading-tight group-hover:text-primary-stitch transition-colors">
+                {product.name}
+              </h3>
+            </div>
+            <p className="text-on-surface-variant font-body-md text-sm mb-6 line-clamp-2">
+              {product.description}
+            </p>
           </div>
-          <p className="text-on-surface-variant font-body-md text-sm mb-6 line-clamp-2">
-            {product.description}
-          </p>
-          
-          <div className="mt-auto" onClick={(e) => e.stopPropagation()}>
-            <a 
-              href={`https://wa.me/6289525853690?text=${encodeURIComponent(`Halo Mebel Kriya, saya tertarik dan ingin menanyakan harga untuk produk *${product.name}*. Boleh minta informasi lebih lanjut?`)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full flex items-center justify-center gap-2 bg-[#e9c2a9]/20 text-[#6b4f3b] py-4 rounded-xl hover:bg-primary-stitch hover:text-white transition-all duration-300 group/btn active:scale-[0.98]"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span className="font-label-caps text-xs tracking-widest uppercase">Tanya Harga via WhatsApp</span>
-            </a>
-          </div>
+        </Link>
+        
+        <div className="mt-auto pt-2">
+          <a 
+            href={`https://wa.me/6289525853690?text=${encodeURIComponent(`Halo Mebel Kriya, saya tertarik dan ingin menanyakan harga untuk produk *${product.name}*. Boleh minta informasi lebih lanjut?`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full flex items-center justify-center gap-2 bg-[#e9c2a9]/20 text-[#6b4f3b] py-4 rounded-xl hover:bg-primary-stitch hover:text-white transition-all duration-300 group/btn active:scale-[0.98]"
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span className="font-label-caps text-xs tracking-widest uppercase">Tanya Harga via WhatsApp</span>
+          </a>
         </div>
-      </Link>
+      </div>
     </motion.div>
   );
 }

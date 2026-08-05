@@ -5,7 +5,7 @@ import InspirasiInterior from "@/components/gallery/InspirasiInterior";
 import CompanyAdvantages from "@/components/features/CompanyAdvantages";
 import FurnitureCategories from "@/components/features/FurnitureCategories";
 import OrderProcess from "@/components/features/OrderProcess";
-import Testimonials from "@/components/features/Testimonials";
+import CustomerTestimonials from "@/components/features/CustomerTestimonials";
 import FaqMapSection from "@/components/features/FaqMapSection";
 
 import { Metadata } from "next";
@@ -24,7 +24,7 @@ export default function Home() {
       <CompanyAdvantages />
       <FurnitureCategories />
       <OrderProcess />
-      <Testimonials />
+      <CustomerTestimonials />
       <FaqMapSection />
     </main>
   );

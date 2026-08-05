@@ -1,7 +1,19 @@
+"use client";
+
 import InspirationCarousel from "./InspirationCarousel";
-import { INSPIRATION_GALLERY } from "@/data/inspiration-gallery";
+import { useInspirations } from "@/hooks/useInspirations";
 
 export default function InspirasiInterior() {
+  const { inspirations, loading } = useInspirations();
+
+  // Map from Firebase Inspiration type to the InspirationItem expected by carousel
+  const carouselCards = inspirations.map((item, index) => ({
+    id: parseInt(item.id) || index, // fallback to index if id is string UUID
+    title: item.title,
+    category: item.category || "Inspirasi",
+    imgUrl: item.image,
+  }));
+
   return (
     <section className="py-12 md:py-16 bg-surface-container-lowest overflow-hidden">
       <div className="px-margin-desktop max-w-container-max mx-auto text-center mb-8">
@@ -14,7 +26,13 @@ export default function InspirasiInterior() {
       </div>
       
       <div className="w-full">
-        <InspirationCarousel cards={INSPIRATION_GALLERY} />
+        {loading ? (
+          <div className="flex justify-center items-center w-full h-[350px] md:h-[450px] lg:h-[500px]">
+            <div className="w-[280px] sm:w-[400px] md:w-[500px] lg:w-[640px] aspect-video bg-outline-variant/20 animate-pulse rounded-2xl"></div>
+          </div>
+        ) : (
+          <InspirationCarousel cards={carouselCards} />
+        )}
       </div>
     </section>
   );
