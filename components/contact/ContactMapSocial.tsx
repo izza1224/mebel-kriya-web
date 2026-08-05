@@ -31,7 +31,7 @@ export default function ContactMapSocial() {
                 allowFullScreen={true} 
                 loading="lazy" 
                 referrerPolicy="no-referrer-when-downgrade"
-                className="w-full h-full scale-[1.2] group-hover:scale-100 transition-transform duration-1000"
+                className="w-full h-full"
               ></iframe>
             </div>
             <a 

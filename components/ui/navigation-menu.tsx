@@ -111,21 +111,21 @@ export function AnimatedNavFramer() {
         whileTap={!isExpanded ? { scale: 0.95 } : {}}
         onClick={handleNavClick}
         className={cn(
-          "flex items-center overflow-hidden rounded-full border border-white/40 bg-white/60 shadow-[0_8px_32px_rgba(107,79,59,0.1)] backdrop-blur-xl h-16 max-w-[95vw] sm:max-w-none",
+          "flex items-center overflow-x-auto no-scrollbar rounded-full border border-white/40 bg-white/60 shadow-[0_8px_32px_rgba(107,79,59,0.1)] backdrop-blur-xl h-12 sm:h-16 w-11/12 sm:max-w-none px-2 sm:px-0",
           !isExpanded && "cursor-pointer justify-center"
         )}
       >
         <motion.div
           variants={logoVariants}
-          className="flex-shrink-0 flex flex-col justify-center pl-6 lg:pl-8 pr-2 lg:pr-6"
+          className="flex-shrink-0 flex flex-col justify-center pl-3 sm:pl-6 lg:pl-8 pr-1 sm:pr-2 lg:pr-6"
         >
-          <span className="font-display-lg text-primary-stitch tracking-tight text-xl sm:text-2xl leading-none whitespace-nowrap">Mebel Kriya</span>
+          <span className="font-display-lg text-primary-stitch tracking-tight text-sm sm:text-xl md:text-2xl leading-none whitespace-nowrap">Mebel Kriya</span>
         </motion.div>
         
-        {/* Desktop Links */}
+        {/* Links */}
         <motion.div
           className={cn(
-            "hidden lg:flex items-center gap-2 sm:gap-6 pr-8 relative",
+            "flex items-center gap-1 sm:gap-3 md:gap-6 pr-2 sm:pr-8 relative shrink-0",
             !isExpanded && "pointer-events-none" 
           )}
         >
@@ -137,7 +137,7 @@ export function AnimatedNavFramer() {
                   href={item.href}
                   onClick={(e) => e.stopPropagation()}
                   className={cn(
-                    "relative font-body-md text-base tracking-widest transition-colors duration-300 px-3 py-2 whitespace-nowrap block",
+                    "relative font-body-md tracking-widest transition-colors duration-300 px-1.5 sm:px-3 py-1.5 sm:py-2 whitespace-nowrap block text-[10px] sm:text-sm md:text-base",
                     isActive ? "text-primary-stitch font-bold" : "text-primary-stitch/80 hover:text-primary-stitch font-medium"
                   )}
                 >
@@ -155,45 +155,7 @@ export function AnimatedNavFramer() {
           })}
         </motion.div>
         
-        {/* Mobile Menu Trigger */}
-        <motion.div
-          variants={logoVariants}
-          className={cn(
-            "flex lg:hidden pr-4 items-center justify-center",
-            !isExpanded && "pointer-events-none opacity-0"
-          )}
-          onClick={(e) => e.stopPropagation()}
-        >
-          <Sheet>
-            <SheetTrigger asChild>
-              <button className="p-2 text-primary-stitch hover:bg-white/20 rounded-full transition-colors outline-none">
-                <Menu className="w-6 h-6 stroke-[1.5]" />
-              </button>
-            </SheetTrigger>
-            <SheetContent side="right" className="bg-surface-container-lowest border-l-0 shadow-2xl w-[300px]">
-              <SheetTitle className="font-display-lg text-primary-stitch text-2xl mb-8 mt-6">
-                Mebel Kriya
-              </SheetTitle>
-              <div className="flex flex-col gap-6 mt-12">
-                {navItems.map((item) => {
-                  const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
-                  return (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      className={cn(
-                        "font-body-md text-xl tracking-widest transition-colors",
-                        isActive ? "text-primary-stitch font-bold" : "text-on-surface-variant hover:text-primary-stitch"
-                      )}
-                    >
-                      {item.name}
-                    </Link>
-                  );
-                })}
-              </div>
-            </SheetContent>
-          </Sheet>
-        </motion.div>
+
 
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <motion.div

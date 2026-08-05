@@ -22,7 +22,7 @@ export default function ContactInfo() {
           </p>
         </div>
         <a 
-          href="https://wa.me/6289525853690?text=Halo%20Mebel%20Jepara%2C%20saya%20ingin%20berkonsultasi%20mengenai%20layanan%20Anda."
+          href="https://wa.me/6289525853690?text=Halo%20Mebel%20Kriya%2C%20saya%20ingin%20berkonsultasi%20mengenai%20layanan%20Anda."
           target="_blank"
           rel="noopener noreferrer"
           className="relative z-10 inline-flex items-center gap-3 bg-on-primary-container text-primary-stitch font-label-caps text-label-caps py-4 px-8 rounded-full uppercase self-start hover:bg-white transition-colors duration-300 shadow-sm"

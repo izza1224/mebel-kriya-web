@@ -42,7 +42,7 @@ export default function ProductShowcase() {
                 Lihat Detail
               </Link>
               <a 
-                href="https://wa.me/6289525853690?text=Halo%20Mebel%20Jepara%2C%20saya%20mau%20pesan%20produk%20Kursi%20Lounge%20Arlow.%20Boleh%20minta%20informasi%20lebih%20lanjut%3F"
+                href="https://wa.me/6289525853690?text=Halo%20Mebel%20Kriya%2C%20saya%20mau%20pesan%20produk%20Kursi%20Lounge%20Arlow.%20Boleh%20minta%20informasi%20lebih%20lanjut%3F"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 bg-[#e9c2a9]/20 text-[#6b4f3b] py-4 rounded-xl hover:bg-primary-stitch hover:text-white transition-all duration-300 group/btn active:scale-[0.98]"
@@ -78,7 +78,7 @@ export default function ProductShowcase() {
                 Lihat Detail
               </Link>
               <a 
-                href="https://wa.me/6289525853690?text=Halo%20Mebel%20Jepara%2C%20saya%20mau%20pesan%20produk%20Meja%20Makan%20Horizon.%20Boleh%20minta%20informasi%20lebih%20lanjut%3F"
+                href="https://wa.me/6289525853690?text=Halo%20Mebel%20Kriya%2C%20saya%20mau%20pesan%20produk%20Meja%20Makan%20Horizon.%20Boleh%20minta%20informasi%20lebih%20lanjut%3F"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 bg-[#e9c2a9]/20 text-[#6b4f3b] py-4 rounded-xl hover:bg-primary-stitch hover:text-white transition-all duration-300 group/btn active:scale-[0.98]"
@@ -114,7 +114,7 @@ export default function ProductShowcase() {
                 Lihat Detail
               </Link>
               <a 
-                href="https://wa.me/6289525853690?text=Halo%20Mebel%20Jepara%2C%20saya%20mau%20pesan%20produk%20Meja%20Kerja%20Eksekutif.%20Boleh%20minta%20informasi%20lebih%20lanjut%3F"
+                href="https://wa.me/6289525853690?text=Halo%20Mebel%20Kriya%2C%20saya%20mau%20pesan%20produk%20Meja%20Kerja%20Eksekutif.%20Boleh%20minta%20informasi%20lebih%20lanjut%3F"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full flex items-center justify-center gap-2 bg-[#e9c2a9]/20 text-[#6b4f3b] py-4 rounded-xl hover:bg-primary-stitch hover:text-white transition-all duration-300 group/btn active:scale-[0.98]"

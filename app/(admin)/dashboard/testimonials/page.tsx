@@ -173,10 +173,7 @@ export default function TestimonialsAdminPage() {
                 <input required type="number" min="1" value={order} onChange={(e) => setOrder(Number(e.target.value))} className="w-full px-3 py-2 border border-outline-variant rounded-lg focus:ring-1 focus:ring-tertiary" />
               </div>
               <div className="flex flex-col gap-2 mt-6">
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input type="checkbox" checked={verified} onChange={(e) => setVerified(e.target.checked)} className="w-5 h-5 rounded border-outline-variant text-primary-stitch focus:ring-primary-stitch" />
-                  <span className="text-sm font-medium text-on-surface">Pembeli Terverifikasi</span>
-                </label>
+                {/* Checkbox Pembeli Terverifikasi dihapus sesuai permintaan */}
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input type="checkbox" checked={isPublished} onChange={(e) => setIsPublished(e.target.checked)} className="w-5 h-5 rounded border-outline-variant text-primary-stitch focus:ring-primary-stitch" />
                   <span className="text-sm font-medium text-on-surface">Publish (Tampilkan)</span>
@@ -203,6 +200,7 @@ export default function TestimonialsAdminPage() {
                 <th className="px-6 py-4">Foto</th>
                 <th className="px-6 py-4">Nama</th>
                 <th className="px-6 py-4">Rating</th>
+                <th className="px-6 py-4">Ulasan</th>
                 <th className="px-6 py-4 text-center">Urutan</th>
                 <th className="px-6 py-4 text-center">Status</th>
                 <th className="px-6 py-4 text-right">Aksi</th>
@@ -233,6 +231,9 @@ export default function TestimonialsAdminPage() {
                     </td>
                     <td className="px-6 py-4 text-yellow-500 font-bold">
                       {"★".repeat(item.rating)}{"☆".repeat(5 - item.rating)}
+                    </td>
+                    <td className="px-6 py-4">
+                      <p className="text-sm text-on-surface-variant line-clamp-2 max-w-xs">{item.review}</p>
                     </td>
                     <td className="px-6 py-4 text-center text-on-surface-variant">{item.order}</td>
                     <td className="px-6 py-4 text-center">

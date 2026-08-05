@@ -13,7 +13,7 @@ export default function HeroSection() {
   const secondaryCta = {
     text: "Konsultasi WhatsApp",
     icon: MessageCircle,
-    href: "https://wa.me/6289525853690?text=Halo%20Mebel%20Jepara%2C%20saya%20ingin%20berkonsultasi%20mengenai%20pembuatan%20furniture%20interior.%20Bisa%20dibantu%3F",
+    href: "https://wa.me/6289525853690?text=Halo%20Mebel%20Kriya%2C%20saya%20ingin%20berkonsultasi%20mengenai%20pembuatan%20furniture%20interior.%20Bisa%20dibantu%3F",
   };
 
   return (

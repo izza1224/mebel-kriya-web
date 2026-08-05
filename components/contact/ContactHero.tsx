@@ -1,13 +1,53 @@
 "use client";
 
 import PremiumHero from "@/components/shared/PremiumHero";
-import { MessageCircle, MapPin, Clock, Phone } from "lucide-react";
+
+import { MessageCircle, MapPin, Clock, Phone, Hammer } from "lucide-react";
+import { useSiteInfo } from "@/components/providers/SiteInfoContext";
 
 export default function ContactHero() {
+  const { siteInfo } = useSiteInfo();
+
+  const getFormattedHours = () => {
+    if (!siteInfo?.operationalHours) {
+      return "Senin - Sabtu: 09:00 — 18:00\nMinggu: Tutup";
+    }
+
+    const oh = siteInfo.operationalHours;
+    const days = [
+      { name: 'Senin', time: oh.senin },
+      { name: 'Selasa', time: oh.selasa },
+      { name: 'Rabu', time: oh.rabu },
+      { name: 'Kamis', time: oh.kamis },
+      { name: 'Jumat', time: oh.jumat },
+      { name: 'Sabtu', time: oh.sabtu },
+      { name: 'Minggu', time: oh.minggu },
+    ];
+
+    const groups: { start: string; end: string; time: string }[] = [];
+    
+    let currentGroup = { start: days[0].name, end: days[0].name, time: days[0].time };
+
+    for (let i = 1; i < days.length; i++) {
+      if (days[i].time === currentGroup.time) {
+        currentGroup.end = days[i].name;
+      } else {
+        groups.push({ ...currentGroup });
+        currentGroup = { start: days[i].name, end: days[i].name, time: days[i].time };
+      }
+    }
+    groups.push(currentGroup);
+
+    return groups.map(g => {
+      const dayRange = g.start === g.end ? g.start : `${g.start} - ${g.end}`;
+      return `${dayRange}: ${g.time || '-'}`;
+    }).join('\n');
+  };
+
   const primaryCta = {
     text: "Konsultasi WhatsApp",
     icon: MessageCircle,
-    href: "https://wa.me/6289525853690?text=Halo%20Mebel%20Jepara%2C%20saya%20ingin%20berkonsultasi%20mengenai%20pembuatan%20furniture%20interior.%20Bisa%20dibantu%3F",
+    href: siteInfo?.whatsapp ? `https://wa.me/${siteInfo.whatsapp.replace(/\D/g, '')}?text=Halo%20Mebel%20Kriya%2C%20saya%20ingin%20berkonsultasi` : "https://wa.me/6289525853690?text=Halo%20Mebel%20Kriya%2C%20saya%20ingin%20berkonsultasi%20mengenai%20pembuatan%20furniture%20interior.%20Bisa%20dibantu%3F",
   };
 
   const secondaryCta = {
@@ -22,17 +62,22 @@ export default function ContactHero() {
     {
       icon: Clock,
       title: "Jam Operasional",
-      subtitle: "Senin - Sabtu: 09:00 — 18:00\nMinggu: Tutup"
+      subtitle: getFormattedHours()
     },
     {
       icon: MapPin,
       title: "Lokasi Workshop",
-      subtitle: "Jepara,\nJawa Tengah, Indonesia"
+      subtitle: siteInfo?.location || "Jepara,\nJawa Tengah, Indonesia"
     },
     {
       icon: Phone,
       title: "Kontak",
-      subtitle: "+62 895-2585-3690\nhello@mebeljepara.com"
+      subtitle: (siteInfo?.whatsapp ? `${siteInfo.whatsapp}\n` : '') + (siteInfo?.email || "hello@mebelkriya.com")
+    },
+    {
+      icon: Hammer,
+      title: "Layanan Custom",
+      subtitle: "Menerima pesanan furniture dengan desain dan ukuran kustom"
     }
   ];
 

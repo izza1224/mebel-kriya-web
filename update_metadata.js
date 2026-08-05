@@ -7,8 +7,8 @@ layoutContent = layoutContent.replace(
   /export const metadata: Metadata = \{\n  title: "LUXE INTERIOR \| Keahlian Kriya Eksklusif",\n  description: "Website Company Profile Mebel Premium",\n\};/g,
   `export const metadata: Metadata = {
   title: {
-    template: "%s | Mebel Jepara",
-    default: "Mebel Jepara",
+    template: "%s | Mebel Kriya",
+    default: "Mebel Kriya",
   },
   description: "Website Company Profile Mebel Premium",
 };`

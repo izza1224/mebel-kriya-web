@@ -101,7 +101,7 @@ export default function PremiumHero({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className={`font-body-lg text-sm md:text-lg text-white/80 max-w-2xl mb-10 leading-relaxed font-light ${centered ? 'mx-auto' : ''}`}
+            className={`font-body-lg text-sm md:text-lg text-white/90 max-w-2xl mb-10 leading-relaxed font-normal ${centered ? 'mx-auto' : ''}`}
           >
             {description}
           </motion.p>
@@ -182,26 +182,26 @@ export default function PremiumHero({
             initial={{ opacity: 0, x: 40, scale: 0.95 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
             transition={{ duration: 1, delay: 0.6, ease: "easeOut" }}
-            className="lg:col-span-4 lg:col-start-9 mt-12 lg:mt-0"
+            className="lg:col-span-4 lg:col-start-9 mt-12 mb-16 lg:mt-0 lg:mb-0"
           >
             <div className="bg-white/10 backdrop-blur-xl border border-white/20 p-6 md:p-8 rounded-2xl shadow-[0_30px_60px_rgba(0,0,0,0.15)] relative overflow-hidden group">
               {/* Ambient inner glow */}
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-tertiary-fixed to-transparent opacity-50" />
               <div className="absolute -inset-24 bg-gradient-to-tr from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-1000 blur-2xl" />
 
-              <h3 className="font-label-caps text-[10px] text-white/70 uppercase tracking-widest mb-6 border-b border-white/10 pb-3 relative z-10">
+              <h3 className="font-label-caps text-[10px] text-white/70 uppercase tracking-widest mb-4 md:mb-6 border-b border-white/10 pb-3 relative z-10">
                 {glassCardTitle}
               </h3>
 
-              <div className="space-y-6 relative z-10">
+              <div className="grid grid-cols-2 lg:grid-cols-1 gap-4 md:gap-6 relative z-10">
                 {glassCardItems.map((item, index) => (
-                  <div key={index} className="flex items-start gap-4">
-                    <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0 border border-white/10">
-                      <item.icon className="w-5 h-5 text-tertiary-fixed" />
+                  <div key={index} className="flex flex-col sm:flex-row items-start sm:items-center lg:items-start gap-3 sm:gap-4">
+                    <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/10 flex items-center justify-center shrink-0 border border-white/10">
+                      <item.icon className="w-4 h-4 sm:w-5 sm:h-5 text-tertiary-fixed" />
                     </div>
                     <div>
-                      <h4 className="font-body-md text-white text-sm font-medium mb-1">{item.title}</h4>
-                      <p className="font-body-md text-white/70 text-xs leading-relaxed whitespace-pre-line">{item.subtitle}</p>
+                      <h4 className="font-body-md text-white text-xs sm:text-sm font-medium mb-0.5 sm:mb-1">{item.title}</h4>
+                      <p className="font-body-md text-white/70 text-[10px] sm:text-xs leading-relaxed whitespace-pre-line">{item.subtitle}</p>
                     </div>
                   </div>
                 ))}

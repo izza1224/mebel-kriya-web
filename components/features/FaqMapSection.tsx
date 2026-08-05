@@ -60,7 +60,7 @@ export default function FaqMapSection() {
               allowFullScreen={true} 
               loading="lazy" 
               referrerPolicy="no-referrer-when-downgrade"
-              className="w-full h-full scale-[1.2]"
+              className="w-full h-full"
             ></iframe>
           </div>
           <div className="absolute bottom-8 left-8 right-8 p-8 bg-white/90 backdrop-blur-md rounded-lg shadow-2xl">

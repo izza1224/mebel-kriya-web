@@ -12,7 +12,7 @@ export default function FloatingWhatsApp() {
   return (
     <a
       className="fixed bottom-10 right-10 z-[100] w-16 h-16 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all group"
-      href={`https://wa.me/${waNumber}?text=Halo%20Mebel%20Jepara%2C%20saya%20ingin%20mendapatkan%20informasi%20lebih%20lanjut.`}
+      href={`https://wa.me/${waNumber}?text=Halo%20Mebel%20Kriya%2C%20saya%20ingin%20mendapatkan%20informasi%20lebih%20lanjut.`}
       target="_blank"
       rel="noopener noreferrer"
     >

@@ -121,9 +121,8 @@ export default function Footer() {
               Jam Operasional
             </h4>
             <ul className="space-y-4 text-on-secondary-fixed-variant font-body-md">
-              <li className="flex items-start space-x-3">
-                <Clock size={18} className="text-tertiary shrink-0 mt-0.5" />
-                <div className="flex flex-col space-y-1">
+              <li>
+                <div className="flex flex-col space-y-2">
                   {loading ? (
                     <div className="flex flex-col space-y-2">
                       <div className="w-40 h-4 bg-outline-variant/20 animate-pulse rounded"></div>
@@ -132,18 +131,18 @@ export default function Footer() {
                     </div>
                   ) : siteInfo?.operationalHours ? (
                     <>
-                      <span>Senin: {siteInfo.operationalHours.senin || '-'}</span>
-                      <span>Selasa: {siteInfo.operationalHours.selasa || '-'}</span>
-                      <span>Rabu: {siteInfo.operationalHours.rabu || '-'}</span>
-                      <span>Kamis: {siteInfo.operationalHours.kamis || '-'}</span>
-                      <span>Jumat: {siteInfo.operationalHours.jumat || '-'}</span>
-                      <span>Sabtu: {siteInfo.operationalHours.sabtu || '-'}</span>
-                      <span>Minggu: {siteInfo.operationalHours.minggu || '-'}</span>
+                      <div className="flex"><span className="w-16 md:w-20 inline-block">Senin</span> <span>: {siteInfo.operationalHours.senin || '-'}</span></div>
+                      <div className="flex"><span className="w-16 md:w-20 inline-block">Selasa</span> <span>: {siteInfo.operationalHours.selasa || '-'}</span></div>
+                      <div className="flex"><span className="w-16 md:w-20 inline-block">Rabu</span> <span>: {siteInfo.operationalHours.rabu || '-'}</span></div>
+                      <div className="flex"><span className="w-16 md:w-20 inline-block">Kamis</span> <span>: {siteInfo.operationalHours.kamis || '-'}</span></div>
+                      <div className="flex"><span className="w-16 md:w-20 inline-block">Jumat</span> <span>: {siteInfo.operationalHours.jumat || '-'}</span></div>
+                      <div className="flex"><span className="w-16 md:w-20 inline-block">Sabtu</span> <span>: {siteInfo.operationalHours.sabtu || '-'}</span></div>
+                      <div className="flex"><span className="w-16 md:w-20 inline-block">Minggu</span> <span>: {siteInfo.operationalHours.minggu || '-'}</span></div>
                     </>
                   ) : (
                     <>
-                      <span>Senin - Sabtu: 09:00 - 18:00</span>
-                      <span>Minggu: Tutup</span>
+                      <div className="flex"><span className="w-28 inline-block">Senin - Sabtu</span> <span>: 09:00 - 18:00</span></div>
+                      <div className="flex"><span className="w-28 inline-block">Minggu</span> <span>: Tutup</span></div>
                     </>
                   )}
                 </div>
@@ -248,9 +247,9 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Text hover effect (Hidden on small screens to prevent clipping bugs) */}
-      <div className="hidden lg:flex h-[25rem] -mt-20 -mb-12 opacity-80 pointer-events-auto">
-        <TextHoverEffect text="MEBEL" className="z-50" />
+      {/* Text hover effect */}
+      <div className="flex h-[10rem] md:h-[15rem] lg:h-[25rem] -mt-8 md:-mt-16 lg:-mt-20 -mb-4 md:-mb-8 lg:-mb-12 opacity-80 pointer-events-auto items-center justify-center overflow-hidden">
+        <TextHoverEffect text="MEBEL" className="z-50 w-full" />
       </div>
 
       <FooterBackgroundGradient />
