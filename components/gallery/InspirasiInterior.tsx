@@ -8,7 +8,7 @@ export default function InspirasiInterior() {
 
   // Map from Firebase Inspiration type to the InspirationItem expected by carousel
   const carouselCards = inspirations.map((item, index) => ({
-    id: parseInt(item.id) || index, // fallback to index if id is string UUID
+    id: item.id || index.toString(), // fallback to index string if id is missing
     title: item.title,
     category: item.category || "Inspirasi",
     imgUrl: item.image,
