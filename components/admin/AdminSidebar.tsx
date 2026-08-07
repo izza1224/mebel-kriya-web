@@ -18,7 +18,7 @@ export function AdminSidebar() {
   const { signOut } = useAuth();
 
   const navItems = [
-    { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard, isActive: pathname === "/dashboard" },
+    { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard, isActive: pathname === "/dashboard", disabled: false },
     { name: "Inspirasi Interior", href: "/dashboard/inspirations", icon: ImageIcon, isActive: pathname.startsWith("/dashboard/inspirations") },
     { name: "Produk", href: "/dashboard/products", icon: Package, isActive: pathname.startsWith("/dashboard/products") },
     { name: "Sang Kreator", href: "/dashboard/team", icon: Layers, isActive: pathname.startsWith("/dashboard/team") },
