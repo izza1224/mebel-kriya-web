@@ -27,7 +27,7 @@ export default function DashboardLayout({
 
   useEffect(() => {
     if (!loading && !user) {
-      router.push("/login");
+      router.push("/login-admin");
     }
   }, [user, loading, router]);
 
