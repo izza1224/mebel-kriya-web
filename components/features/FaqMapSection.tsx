@@ -18,12 +18,12 @@ export default function FaqMapSection() {
             <details className="group border-b border-outline-variant pb-4" open>
               <summary className="flex justify-between items-center cursor-pointer list-none">
                 <span className="font-headline-md text-body-lg">
-                  Apakah Anda melayani pengiriman internasional?
+                  Apakah Anda melayani pengiriman ke luar kota?
                 </span>
                 <ChevronDown className="transition-transform group-open:rotate-180 text-primary-stitch" />
               </summary>
               <p className="mt-4 text-on-surface-variant font-body-md">
-                Ya, kami menyediakan layanan pengiriman dan instalasi premium untuk semua unit eksklusif kami ke seluruh dunia. Biaya bervariasi tergantung pada wilayah dan ukuran barang.
+                Ya, kami menyediakan layanan pengiriman untuk unit eksklusif kami ke seluruh wilayah di Indonesia. Biaya pengiriman bervariasi tergantung pada jarak kota tujuan dan ukuran barang.
               </p>
             </details>
             <details className="group border-b border-outline-variant pb-4">
@@ -34,7 +34,7 @@ export default function FaqMapSection() {
                 <ChevronDown className="transition-transform group-open:rotate-180 text-primary-stitch" />
               </summary>
               <p className="mt-4 text-on-surface-variant font-body-md">
-                Waktu pengerjaan umumnya berkisar antara 12 hingga 16 minggu, tergantung pada kerumitan desain dan jadwal komisi kami saat ini.
+                Waktu pengerjaan sangat bervariasi untuk setiap produk, tergantung pada kerumitan desain dan material yang digunakan. Silakan merujuk pada spesifikasi waktu produksi di halaman detail masing-masing produk atau hubungi kami.
               </p>
             </details>
             <details className="group border-b border-outline-variant pb-4">
@@ -45,7 +45,7 @@ export default function FaqMapSection() {
                 <ChevronDown className="transition-transform group-open:rotate-180 text-primary-stitch" />
               </summary>
               <p className="mt-4 text-on-surface-variant font-body-md">
-                Kunjungan ke studio kami di Jepara hanya dapat dilakukan melalui perjanjian terlebih dahulu untuk memastikan kami dapat memberikan perhatian penuh pada diskusi proyek Anda.
+                Kunjungan ke studio kami hanya dapat dilakukan melalui perjanjian terlebih dahulu untuk memastikan kami dapat memberikan perhatian penuh pada diskusi proyek Anda.
               </p>
             </details>
           </div>

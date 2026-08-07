@@ -2,62 +2,9 @@
 
 import { motion } from "framer-motion";
 import { useState, useMemo } from "react";
-import ProductCard, { ProductProps } from "./ProductCard";
-
-const BASE_PRODUCTS: ProductProps[] = [
-  {
-    id: "arlow",
-    name: "Kursi Lounge Arlow",
-    description: "Kursi lounge elegan dengan rangka kayu walnut solid dan dudukan beludru premium berwarna hijau zamrud.",
-    imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuByBK0RmhEy-mPse3hl5sfPuQSDv5AOvpCA1pJXrUMQNQH2iWZcmAzPYzO5p-Q27Aw5niLgWVhylsKSCS5wzcjkE82A2tBloZKCoCV0jxKhY6gJ-yO2_yNwJn0StUuSPVFv-nR5S6ItjEgSn8cV0dssVG-GxcEBa9a8upsO9yDl0GpGoruBKgzJhYocT3J4e-yBs_O1exxunRAYiVMvyGEaBU0pxUuJo4mB44PxWKu1s99ZDTagiR_-",
-    badge: "Produk Terbaru",
-    badgeType: "default",
-    category: "Kursi"
-  },
-  {
-    id: "horizon",
-    name: "Meja Makan Horizon",
-    description: "Meja makan bundar dari kayu oak solid berdesain unik dengan aksen kuningan di bagian tengah, sempurna untuk ruang makan modern.",
-    imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuBW_yGEkvda8z7bHwyGCS5xjlvMmPcPBohyLsp0PYrNgzzcymzQ0yf4nTkbxdlfGeApexlu8dYCP4uQRLaFMqGYmhH8XgPGkDpX-BuCDX6RDp71Ym3GU-aQUfgHKg_gtnAgOXEDpZ-6f70FtEWIS9Tu5LHMZirnUW4asKDVRaq4IVwPWRLxBPV1ZCs0wcRrRuJ5ujmN2ySpW6-mlw5DaKEF0n-jQXemMJQYAS-tNFQScjv_D9H0IxpM",
-    category: "Meja"
-  },
-  {
-    id: "nocturne",
-    name: "Rangka Tempat Tidur Nocturne",
-    description: "Tempat peristirahatan profil rendah berlapis beludru Italia. Dibuat dengan sistem penyangga baja tersembunyi untuk kestabilan tanpa suara.",
-    imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuBfPlcmhKQo5ETkSqeL92di991fMGgtKLZ8w0Yp1-DzPaINRl6BL16aHMvsrWIVeYX4wi4qQVsq_ej6v6VlPCWtetHuMfq7wDCDCm2H1dyYixYrz0ylpLRYC0pe7FA2OHWEvwed_b1CSRNbjNq_lvH1VjiH6X9oLQKlvogdCzDEMH-NszjypJxOUHzS9a-_8HT4mYMqUA3CHrc3hftalvkuowNK5qScmh9BgdaRQ_RXR5Sfh0HsWh6j",
-    badge: "Eksklusif",
-    badgeType: "exclusive",
-    category: "Tempat Tidur"
-  },
-  {
-    id: "solstice",
-    name: "Lampu Lantai Solstice",
-    description: "Kuningan sikat dan kaca tiup tangan. Sebuah patung bercahaya yang menentukan atmosfer ruang tamu modern mana pun.",
-    imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuAzrxJuYqezSXcUJ46_cisKC4COOQhCsuhrV2qswmwRSLg_YTKchRhsLSkebV6VybgTN5G8hhHseIwNQp5neJ3bouBEIRTUcyaSe371cS1Ucy7Pr3u6a9fxhu9uQK94OothkSeuWlpHxp85_COq1zcOCtZqPYu0VAdqkVZpoF0VeVAR9uiH8T0YXoZtD8cEHbjWjsXPMeLAjzfLajUyy_MEEL2w6jKBABihxTemtalnK6QYYOfDzeDf",
-    category: "Lampu"
-  },
-  {
-    id: "eksekutif",
-    name: "Meja Kerja Eksekutif",
-    description: "Meja kerja mewah berlapis kulit Italia dengan manajemen kabel terintegrasi.",
-    imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuBEhSP9_D7yUlCEVzNayru_sBD_6eU9ITq2l2il5g1ERHnQPvzazPUpa3GiDPDW1Z81dVWeYDzuwx2EHyZDxzcESXaPm_cv-LprgD9EyyilWVSuf2y7vCLkoSlaCrP_wes9rOYCQKGwsd1DID_ra9i28NsLtKU2m0Y9kg_y4nZ4dMbpc77lT34Mv4ajMOFS5LYsyLiPwlOQ8RXgWoHPkz4SRwcEhw4czCv5kOTzm3F58EbOn-C54UbB",
-    category: "Meja"
-  },
-  {
-    id: "cloud",
-    name: "Sofa Modular Cloud",
-    description: "Kemewahan adaptif untuk rumah modern. Sistem modul empuk yang dapat dikonfigurasi ulang sesuai kebutuhan pertemuan Anda.",
-    imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuDskKQ2euCjX_wpcSXa-ugLNgONxiMaXIeYQJw2RjjPvCXQ9YuFZFARMdcL8ye9XBNgGF8619M79cT5ifIol5q8dWrDw0sxiKVJ65SR2POLAyj7Db7vzEwDf_cNQpRWwtrymXMZaGpZDO7mdeV-A8Xlmew4OQmkfYxSmnLRguGIVQcJgSfASMU8mfKifzB-tPkYy3p_0vzaOZ_1w818lrOvfvGTDkx6VHEFUHBhV3QnR9DTSMGqGpYL",
-    category: "Sofa"
-  }
-];
-
-// Duplicate base products to simulate 42 items
-const DUMMY_PRODUCTS = Array.from({ length: 42 }).map((_, i) => {
-  const base = BASE_PRODUCTS[i % BASE_PRODUCTS.length];
-  return { ...base, id: `${base.id}-${i}` }; // Make IDs unique
-});
+import ProductCard from "./ProductCard";
+import { useProducts } from "@/hooks/useProducts";
+import { Loader2 } from "lucide-react";
 
 interface ProductGridProps {
   activeCategory: string;
@@ -66,20 +13,30 @@ interface ProductGridProps {
 
 export default function ProductGrid({ activeCategory, searchQuery }: ProductGridProps) {
   const [displayedCount, setDisplayedCount] = useState(6);
+  const { products, loading } = useProducts();
 
   const filteredProducts = useMemo(() => {
-    return DUMMY_PRODUCTS.filter(product => {
+    return products.filter(product => {
+      if (!product.isPublished) return false;
       const matchCategory = activeCategory === "Semua Produk" || product.category === activeCategory;
       const matchSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase());
       return matchCategory && matchSearch;
     });
-  }, [activeCategory, searchQuery]);
+  }, [products, activeCategory, searchQuery]);
 
   const visibleProducts = filteredProducts.slice(0, displayedCount);
 
   const handleLoadMore = () => {
     setDisplayedCount(prev => prev + 6);
   };
+
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center py-32">
+        <Loader2 className="w-8 h-8 animate-spin text-primary-stitch" />
+      </div>
+    );
+  }
 
   return (
     <section className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">

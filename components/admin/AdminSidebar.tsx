@@ -20,8 +20,8 @@ export function AdminSidebar() {
   const navItems = [
     { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard, isActive: pathname === "/dashboard" },
     { name: "Inspirasi Interior", href: "/dashboard/inspirations", icon: ImageIcon, isActive: pathname.startsWith("/dashboard/inspirations") },
-    { name: "Produk (Segera)", href: "#", icon: Package, isActive: false, disabled: true },
-    { name: "Kategori (Segera)", href: "#", icon: Layers, isActive: false, disabled: true },
+    { name: "Produk", href: "/dashboard/products", icon: Package, isActive: pathname.startsWith("/dashboard/products") },
+    { name: "Sang Kreator", href: "/dashboard/team", icon: Layers, isActive: pathname.startsWith("/dashboard/team") },
     { name: "Testimoni", href: "/dashboard/testimonials", icon: MessageSquare, isActive: pathname.startsWith("/dashboard/testimonials") },
     { name: "Pengaturan Website", href: "/dashboard/settings", icon: Settings, isActive: pathname.startsWith("/dashboard/settings") },
   ];

@@ -1,4 +1,5 @@
 import { MessageCircle, Truck, Lock } from "lucide-react";
+import { formatPrice } from "@/lib/utils";
 
 export default function ProductCTA({ productName, price }: { productName?: string, price?: string }) {
   const message = productName 
@@ -12,7 +13,7 @@ export default function ProductCTA({ productName, price }: { productName?: strin
       {price && (
         <div className="mb-4">
           <p className="text-sm font-label-caps tracking-widest text-on-surface-variant uppercase mb-1">Harga</p>
-          <p className="text-3xl font-display-lg text-primary-stitch">{price}</p>
+          <p className="text-3xl font-display-lg text-primary-stitch">{formatPrice(price)}</p>
         </div>
       )}
       <a 

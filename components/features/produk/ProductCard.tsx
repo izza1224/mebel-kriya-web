@@ -4,18 +4,14 @@ import { motion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { formatPrice } from "@/lib/utils";
+import { Product } from "@/types/firebase";
 
-export interface ProductProps {
-  id: string;
-  name: string;
-  description: string;
-  imageUrl: string;
-  badge?: string;
-  badgeType?: "default" | "exclusive";
-  category?: string;
-}
+export default function ProductCard({ product }: { product: Product }) {
+  const waText = product.price
+    ? `Halo Mebel Kriya, saya mau pesan produk ${product.name}.`
+    : `Halo Mebel Kriya, saya tertarik dan ingin menanyakan harga untuk produk ${product.name}. Boleh minta informasi lebih lanjut?`;
 
-export default function ProductCard({ product }: { product: ProductProps }) {
   return (
     <motion.div 
       className="group product-card flex flex-col h-full"
@@ -27,12 +23,10 @@ export default function ProductCard({ product }: { product: ProductProps }) {
       <div className="flex flex-col flex-grow">
         <Link href={"/produk/" + product.id} className="flex flex-col flex-grow">
         <div className="relative aspect-[4/5] overflow-hidden rounded-xl mb-6 bg-surface-container-low transition-all duration-500 hover:shadow-[0_20px_40px_rgba(107,79,59,0.08)]">
-          <Image 
-            src={product.imageUrl} 
-            alt={product.name} 
-            fill
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover transition-transform duration-700 group-hover:scale-105"
+          <img 
+            src={product.images.main.url} 
+            alt={product.images.main.alt || product.name}
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
           
           <div className="absolute inset-0 bg-primary-stitch/10 opacity-0 transition-all duration-300 flex items-center justify-center translate-y-4 group-hover:translate-y-0 group-hover:opacity-100 backdrop-blur-[2px]">
@@ -41,14 +35,10 @@ export default function ProductCard({ product }: { product: ProductProps }) {
             </button>
           </div>
           
-          {product.badge && (
-            <div className={product.badgeType === 'exclusive' ? 'absolute top-4 right-4' : 'absolute top-4 left-4'}>
-              <span className={
-                product.badgeType === 'exclusive' 
-                  ? 'bg-[#4f3a04] text-white px-3 py-1 rounded-full text-[10px] font-label-caps tracking-widest uppercase' 
-                  : 'bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-label-caps tracking-widest uppercase'
-              }>
-                {product.badge}
+          {product.isFeatured && (
+            <div className="absolute top-4 left-4">
+              <span className="bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-[10px] font-label-caps tracking-widest uppercase">
+                Unggulan
               </span>
             </div>
           )}
@@ -63,18 +53,21 @@ export default function ProductCard({ product }: { product: ProductProps }) {
             <p className="text-on-surface-variant font-body-md text-sm mb-6 line-clamp-2">
               {product.description}
             </p>
+            {product.price && (
+              <p className="font-semibold text-primary-stitch text-sm mb-4">{formatPrice(product.price)}</p>
+            )}
           </div>
         </Link>
         
         <div className="mt-auto pt-2">
           <a 
-            href={`https://wa.me/6289525853690?text=${encodeURIComponent(`Halo Mebel Kriya, saya tertarik dan ingin menanyakan harga untuk produk *${product.name}*. Boleh minta informasi lebih lanjut?`)}`}
+            href={`https://wa.me/6289525853690?text=${encodeURIComponent(waText)}`}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full flex items-center justify-center gap-2 bg-[#e9c2a9]/20 text-[#6b4f3b] py-4 rounded-xl hover:bg-primary-stitch hover:text-white transition-all duration-300 group/btn active:scale-[0.98]"
           >
             <MessageCircle className="w-4 h-4" />
-            <span className="font-label-caps text-xs tracking-widest uppercase">Tanya Harga via WhatsApp</span>
+            <span className="font-label-caps text-xs tracking-widest uppercase">{product.price ? "Pesan via WhatsApp" : "Tanya Harga via WhatsApp"}</span>
           </a>
         </div>
       </div>

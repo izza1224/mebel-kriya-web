@@ -2,10 +2,14 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { COMPANY_DATA } from "@/data/company";
 import { cn } from "@/lib/utils";
+import { TeamMember } from "@/types/firebase";
 
-export default function TeamSection() {
+export default function TeamSection({ teamMembers = [] }: { teamMembers?: TeamMember[] }) {
+  const activeMembers = teamMembers.filter(m => m.isActive);
+
+  if (activeMembers.length === 0) return null;
+
   return (
     <section className="py-section-gap bg-surface-stitch">
       <div className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
@@ -17,7 +21,7 @@ export default function TeamSection() {
             transition={{ duration: 0.6 }}
             className="font-display-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-4"
           >
-            Para Visioner
+            Sang Kreator
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
@@ -30,8 +34,14 @@ export default function TeamSection() {
           </motion.p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
-          {COMPANY_DATA.team.map((member, index) => (
+        <div className={cn(
+          "grid gap-8",
+          activeMembers.length === 1 ? "grid-cols-1 max-w-sm mx-auto" :
+          activeMembers.length === 2 ? "grid-cols-1 sm:grid-cols-2 max-w-2xl mx-auto" :
+          activeMembers.length === 3 ? "grid-cols-1 sm:grid-cols-3 max-w-4xl mx-auto" :
+          "grid-cols-1 sm:grid-cols-2 md:grid-cols-4"
+        )}>
+          {activeMembers.map((member, index) => (
             <motion.div 
               key={member.id}
               initial={{ opacity: 0, y: 30 }}
@@ -41,11 +51,10 @@ export default function TeamSection() {
               className={cn("group", index % 2 !== 0 && "md:mt-12")}
             >
               <div className="relative aspect-[4/5] overflow-hidden rounded-lg mb-6 bg-surface-container shadow-sm">
-                <Image 
+                <img 
                   src={member.imageUrl}
                   alt={member.altText}
-                  fill
-                  className="object-cover transition-all duration-700 group-hover:scale-110 group-hover:grayscale-0 grayscale"
+                  className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 group-hover:grayscale-0 grayscale"
                 />
               </div>
               <h4 className="font-headline-md text-body-lg font-semibold text-on-background">

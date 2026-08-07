@@ -42,3 +42,36 @@ export interface Testimonial {
   createdAt: number;
   updatedAt: number;
 }
+
+export interface Product {
+  id: string; // Document ID / Slug
+  name: string;
+  category: string;
+  subcategory: string;
+  series?: string;
+  description: string;
+  price?: string; // Optional price input
+  images: {
+    main: { url: string; alt: string };
+    gallery: { url: string; alt: string }[];
+  };
+  specs: { icon: string; label: string; value: string }[];
+  features: { title: string; content: string[] }[];
+  isFeatured: boolean;
+  isPublished: boolean;
+  order: number;
+  createdAt: number;
+  updatedAt: number;
+}
+
+export interface TeamMember {
+  id: string;
+  name: string;
+  role: string;
+  imageUrl: string;
+  altText: string;
+  order: number;
+  isActive: boolean;
+  createdAt: number;
+  updatedAt: number;
+}
